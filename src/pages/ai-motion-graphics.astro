@@ -1,0 +1,10 @@
+---
+import FeaturePage from "@/components/site/FeaturePage.astro";
+import Broll from "@/components/site/Broll.astro";
+---
+<FeaturePage
+  slug="ai-motion-graphics"
+  demo={{ kind: "one", clip: { poster: "/media/site/broll_edit.webp", src: "/media/site/broll_edit.mp4", label: "Zera's edit: graphics, B-roll and captions" } }}
+>
+  <Broll slot="showcase" bare />
+</FeaturePage>

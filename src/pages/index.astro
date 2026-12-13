@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import { pricing, siteConfig } from "@/config/site";
+import { faqPage } from "@/config/schema";
 import { faqs } from "@/components/site/content";
 import Hero from "@/components/site/Hero.astro";
 import Manifesto from "@/components/site/Manifesto.astro";
@@ -14,87 +14,15 @@ import Pricing from "@/components/site/Pricing.astro";
 import Faq from "@/components/site/Faq.astro";
 import Footer from "@/components/site/Footer.astro";
 
-const organizationId = `${siteConfig.url}/#organization`;
-const founderId = `${siteConfig.url}/#founder`;
-
-const homepageJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": organizationId,
-      name: siteConfig.company,
-      legalName: siteConfig.companyLegalName,
-      description: siteConfig.companyDescription,
-      url: siteConfig.url,
-      logo: `${siteConfig.url}${siteConfig.logo}`,
-      email: siteConfig.contactEmail,
-      founder: { "@id": founderId },
-      sameAs: [siteConfig.companyLinkedin, siteConfig.instagram, siteConfig.playStoreUrl],
-      contactPoint: [
-        { "@type": "ContactPoint", contactType: "customer support", email: siteConfig.supportEmail, availableLanguage: ["English", "Hindi"] },
-        { "@type": "ContactPoint", contactType: "general enquiries", email: siteConfig.contactEmail, availableLanguage: ["English", "Hindi"] }
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": founderId,
-      name: siteConfig.founder.name,
-      jobTitle: siteConfig.founder.title,
-      email: siteConfig.founder.email,
-      worksFor: { "@id": organizationId },
-      sameAs: [siteConfig.founder.linkedin]
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteConfig.url}/#website`,
-      name: siteConfig.shortName,
-      url: siteConfig.url,
-      publisher: { "@id": organizationId },
-      inLanguage: "en"
-    },
-    {
-      "@type": "SoftwareApplication",
-      name: siteConfig.shortName,
-      applicationCategory: "MultimediaApplication",
-      operatingSystem: "Android",
-      description: siteConfig.description,
-      url: siteConfig.playStoreUrl,
-      downloadUrl: siteConfig.playStoreUrl,
-      installUrl: siteConfig.playStoreUrl,
-      publisher: { "@id": organizationId },
-      author: { "@id": organizationId },
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Free",
-          price: "0",
-          priceCurrency: "INR",
-          description: `${pricing.welcomeCredits} free credits once per phone; editor and export free`,
-          url: siteConfig.playStoreUrl
-        },
-        { "@type": "Offer", name: "Basic", price: "349", priceCurrency: "INR", description: `${pricing.basic.credits} credits a month`, url: siteConfig.playStoreUrl },
-        { "@type": "Offer", name: "Pro", price: "1249", priceCurrency: "INR", description: "1000 credits a month", url: siteConfig.playStoreUrl },
-        { "@type": "Offer", name: "Pro", price: "2499", priceCurrency: "INR", description: "2000 credits a month", url: siteConfig.playStoreUrl }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer }
-      }))
-    }
-  ]
-});
+// The company, founder, website and app nodes come from `config/schema.ts` (the same on every page); the home page adds
+// its FAQ. The title says what people ask assistants for in so many words: an AI video editor, Android, no watermark.
 ---
 
 <SiteLayout
-  title="Zera Studio: AI Video Editor App for Android"
-  description="Talk to the camera and Zera adds B-roll, motion graphics, zooms and word-by-word captions on your words. Change any of it in a free full editor. Android."
+  title="Zera Studio: AI Video Editor for Android, No Watermark"
+  description="Talk to the camera and Zera adds B-roll, motion graphics, zooms and word-by-word captions on your words. Free full editor, 4K export, no watermark."
   image="/og/home.png"
-  jsonLd={homepageJsonLd}
+  schema={{ aboutApp: true, extra: [faqPage("/", faqs.map((f) => ({ q: f.question, a: f.answer })))] }}
   preload={[{ href: "/media/site/hero_raw.webp", media: "(min-width: 900px)" }, { href: "/media/site/hero_edit.webp", media: "(max-width: 899px)" }]}
 >
   <main>
