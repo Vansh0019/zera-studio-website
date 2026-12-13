@@ -14,7 +14,16 @@ export const faqs = [
   },
   {
     question: "Is it free?",
-    answer: `Yes. The editor and export are free forever, with ads. Every new phone gets ${pricing.welcomeCredits} credits once to try the AI features. For more credits and no ads, there are monthly plans from ${pricing.basic.price}.`,
+    answer: `Yes. The editor and export are free forever, with ads, up to 4K and with no watermark. Every new phone gets ${pricing.welcomeCredits} credits once to try the AI features. For more credits and no ads, there are monthly plans from ${pricing.basic.price} in India; Google Play shows the price in your own currency.`,
+  },
+  {
+    question: "Is there a watermark?",
+    answer: "No. Exports never carry a watermark, on the free plan too, at any quality from 480p up to 4K, at 30 or 60 fps.",
+  },
+  {
+    question: "How is Zera different from template apps?",
+    answer:
+      "Template apps give you a ready-made look to fill in. Zera starts from your own talking video: it listens to what you say and makes the B-roll, motion graphics, zooms and captions for those words, then opens all of it on a timeline you can change.",
   },
   {
     question: "How many credits does each AI feature use?",
@@ -26,12 +35,21 @@ export const faqs = [
     answer: "No. Choose Hinglish and the captions are written in Roman letters, the way people type Hinglish. Choose Hindi for Devanagari.",
   },
   {
+    question: "Which languages does Zera understand?",
+    answer:
+      "The AI features understand English, Hindi and Hinglish speech, and write captions in English, in Hindi (Devanagari) or in Hinglish (Roman letters). The editor itself works with any video.",
+  },
+  {
     question: "How long can my video be?",
     answer: "AI B-roll works on talking videos from 4 seconds up to 3 minutes. For a longer recording, cut the part you want in the editor first, then run AI B-roll on it.",
   },
   {
     question: "Which phones are supported?",
     answer: "Android phones, through Google Play. An iPhone version is not available yet.",
+  },
+  {
+    question: "Who makes Zera Studio?",
+    answer: `${siteConfig.companyLegalName}, a startup in India founded by ${siteConfig.founder.name}. You can reach the team at ${siteConfig.contactEmail}.`,
   },
   {
     question: "How do I get support, or delete my account?",

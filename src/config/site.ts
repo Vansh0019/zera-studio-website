@@ -58,6 +58,17 @@ export const siteConfig = {
 } as const;
 
 /**
+ * Numbers about the people who use Zera, for the about page and `llms.txt`. Source: the daily report of 2026-12-13
+ * (data for 2026-12-12): 10,644 accounts; of the 2,655 who answered the in-app "About you" question, 1,471 (55%) said
+ * content creator, and Instagram (1,447) and YouTube (1,259) were the top places they post. Round down, never up, and
+ * update `asOf` with the numbers.
+ */
+export const audience = {
+  signups: "more than 10,000",
+  asOf: "December 2026",
+} as const;
+
+/**
  * Credits and plans — the server's numbers (`functions/src/config/credits/config.ts`, his decisions in
  * `.ai/PRICING.md` §0). Prices are what he set on Google Play for India; Play shows local prices elsewhere.
  * When a number changes there, change it here.

@@ -95,6 +95,59 @@ export const features: Feature[] = [
     ],
   },
   {
+    // 2026-12-13: the motion-graphics half of an AI B-roll run, on its own page for the people who ask for "animated
+    // text", "kinetic typography" or "charts" rather than "B-roll". Same run, same price: no new claim about the app.
+    slug: "ai-motion-graphics",
+    menu: "Motion graphics",
+    title: "AI Motion Graphics for Talking Videos: Titles, Charts | Zera",
+    description:
+      "Zera reads what you say and animates it: titles, lists, numbers and charts timed to your words, plus B-roll, zooms and captions. Android app.",
+    kicker: "AI motion graphics",
+    h1: "Motion graphics made from your words",
+    lead:
+      "Graphics are what make a talking video feel produced: a title as you name the topic, a list that builds as you count, a chart as you give the number. Zera listens to your video and makes those moments for you, timed to the second you say them. They come with every AI B-roll run, alongside stock B-roll, zooms and captions, and every one of them lands on a timeline you can change.",
+    facts: [["Titles, lists", "numbers and charts"], ["Timed", "to your words"], ["Editable", "on the timeline"], [`${reel.credits} credits`, `a ${reel.seconds}-second reel, B-roll included`]],
+    steps: [
+      { t: "Pick a talking video", d: "Any clip of you talking, up to three minutes: a tip, a lesson, a breakdown, a story." },
+      { t: "Zera finds the moments", d: "It transcribes what you say and picks the lines that deserve a graphic: a topic, a list, a number, a comparison." },
+      { t: "Fine-tune and export", d: "The graphics open on the timeline with the rest of the edit. Move, trim or delete any of them, then export in up to 4K." },
+    ],
+    does: [
+      "Animated titles and text for the topic you introduce",
+      "Lists and checklists that build as you count through your points",
+      "Numbers and charts for the figures you mention",
+      "Callouts for the lines that matter, plus B-roll, zooms and captions in the same run",
+    ],
+    yours: [
+      "Every graphic is its own item on the timeline: move it, trim it or delete it",
+      "Keep the graphics and swap the B-roll for your own footage, or the other way round",
+      "Restyle the captions: 28 animations, font, colour, glow and outline",
+      "Export at 480p, 720p, 1080p, 2K or 4K, at 30 or 60 fps, with no watermark",
+    ],
+    limits: [
+      ["Your video", "A talking video, from 4 seconds up to 3 minutes"],
+      ["Cost", `${reel.credits} credits for a ${reel.seconds}-second reel, charged by the second; graphics, B-roll, zooms and captions are one run`],
+      ["If it fails", "The credits come back"],
+      ["Templates", "None: the graphics are made for the words in each video"],
+    ],
+    example: `A ${reel.seconds}-second reel costs ${reel.credits} credits for the whole edit, graphics included, so the ${W} free credits every new phone gets make ${reelCount(W)}, and the Basic plan makes about ${reelsFor(pricing.basic.credits)} a month.`,
+    who: [
+      { t: "Explainers and educators", d: "Lessons and breakdowns where a title, a list or a number on screen makes the point stick." },
+      { t: "Money, fitness and tech creators", d: "Videos full of figures that read better as a number or a chart." },
+      { t: "Coaches and consultants", d: "Talking videos that look produced without hiring a motion designer." },
+      { t: "Brands and small businesses", d: "Product and offer videos with the key facts on screen." },
+    ],
+    faqs: [
+      { q: "What are motion graphics?", a: "Animated text and shapes laid over a video: a title, a list, a number, a chart. They make a talking video easier to follow, and they make it look edited rather than just recorded." },
+      { q: "Do I have to design anything?", a: "No. Zera picks the moments from what you say and makes the graphics for them. You can still move, trim or delete each one on the timeline before you export." },
+      { q: "Does Zera use templates?", a: "No. There is no template library: the graphics are made for the words in each video you give it." },
+      { q: "How much do the motion graphics cost?", a: `They come with AI B-roll: ${reel.credits} credits for a ${reel.seconds}-second reel, charged by the second, for the whole edit. There is no separate charge for the graphics, and a run that fails gives its credits back.` },
+      { q: "Which languages does it work in?", a: "Zera understands English, Hindi and Hinglish speech, and the captions can be written in English, in Hindi (Devanagari) or in Hinglish (Roman letters)." },
+      { q: "Is there a watermark?", a: "No. Exports have no watermark, on the free plan too." },
+      { q: "Is it available on iPhone?", a: "Not yet. Zera Studio is on Android, through Google Play." },
+    ],
+  },
+  {
     slug: "hinglish-captions",
     menu: "Hinglish captions",
     title: "Hinglish Captions for Reels: Roman Hindi Subtitles | Zera",
@@ -195,9 +248,11 @@ export const features: Feature[] = [
   {
     slug: "video-editor",
     menu: "Video editor",
-    title: "Free Multi-Track Video Editor for Android | Zera",
+    // 2026-12-13: "no watermark" and "4K" in the title, the words people put in the question when they ask an assistant
+    // for a free editor. Every fact was already on the page.
+    title: "Free Video Editor for Android: No Watermark, 4K | Zera",
     description:
-      "Keyframes, masking, filters, 0.25–4x speed, PiP overlays, transitions, animated text and music. The full editor and 4K export are free, no watermark.",
+      "A free multi-track video editor for Android: keyframes, masking, filters, 0.25–4x speed, PiP, transitions, text and music. 4K export, no watermark.",
     kicker: "The editor",
     h1: "A free multi-track video editor for Android",
     lead:
@@ -237,6 +292,61 @@ export const features: Feature[] = [
       { q: "Is there a watermark?", a: "No. Exports never carry a watermark." },
       { q: "Can I export in 4K?", a: "Yes: 480p, 720p, 1080p, 2K and 4K, at 30 or 60 fps." },
       { q: "Does it have keyframes and masking?", a: "Yes, along with filters and adjustments, speed from 0.25× to 4×, overlays and picture-in-picture, transitions, animated text and music with a waveform." },
+      { q: "Are there ads?", a: "On the free plan, yes. Paid plans have no ads. Ads never end up in your video." },
+      { q: "Is it available on iPhone?", a: "Not yet. Zera Studio is on Android, through Google Play." },
+    ],
+  },
+  {
+    // 2026-12-13: the use case the app is built for, said the way people ask for it ("an app to edit talking-head
+    // videos", "AI editor for talking videos"). Every fact is the AI B-roll run's, from the entry above.
+    slug: "talking-head-video-editor",
+    menu: "Talking-head videos",
+    title: "AI Video Editor for Talking-Head Videos on Android | Zera",
+    description:
+      "Film yourself talking; Zera adds B-roll, motion graphics, punch-in zooms and word-by-word captions on your words, then opens it all on a timeline.",
+    kicker: "Talking-head videos",
+    h1: "An AI editor for talking-head videos",
+    lead:
+      "A talking head on its own loses viewers in seconds, and editing one by hand takes hours: finding B-roll, typing captions, keyframing zooms. Zera does that pass for you. It listens to what you say, builds the edit around your words, and hands you a real multi-track timeline, so the final call is always yours.",
+    facts: [["One run", "B-roll, graphics, zooms, captions"], ["Up to 3 min", "per video"], ["English, Hindi", "and Hinglish speech"], ["No watermark", "on export"]],
+    steps: [
+      { t: "Film yourself talking", d: "One take on your phone is enough: a tip, an opinion, a lesson, a review. Pick it from your gallery and add a note if you like." },
+      { t: "Zera builds the edit", d: "It transcribes every word, works out what each line is about, and places B-roll, motion graphics, zooms and captions where they help." },
+      { t: "Make it yours", d: "Everything opens on the timeline. Swap a clip, move a zoom, restyle the captions, add music, then export in up to 4K." },
+    ],
+    does: [
+      "Cuts in stock B-roll from Pexels where you describe something worth seeing",
+      "Animated titles, lists, numbers and charts for the points you make",
+      "Punch-in zooms on the lines that land",
+      "Word-by-word captions in English, Hindi (Devanagari) or Hinglish (Roman letters)",
+    ],
+    yours: [
+      "Every clip, graphic, zoom and caption is a separate item on the timeline",
+      "Swap any B-roll clip for your own footage, or delete it",
+      "Restyle the captions: 28 animations, font, colour, glow and outline",
+      "Add music, filters and transitions, then export at up to 4K and 60 fps",
+    ],
+    limits: [
+      ["Your video", "A talking video, from 4 seconds up to 3 minutes"],
+      ["Cost", `${reel.credits} credits for a ${reel.seconds}-second reel, charged by the second`],
+      ["If it fails", "The credits come back"],
+      ["Editing and export", "Free, with no watermark"],
+    ],
+    example: `A ${reel.seconds}-second reel costs ${reel.credits} credits, so the ${W} free credits every new phone gets make ${reelCount(W)}, and the Basic plan makes about ${reelsFor(pricing.basic.credits)} a month.`,
+    who: [
+      { t: "Reels, Shorts and TikTok creators", d: "Short talking videos that need visuals between the words to hold attention." },
+      { t: "Coaches, teachers and consultants", d: "Lessons and advice that land better when the screen shows what you say." },
+      { t: "Podcasters", d: "Clips from an episode, turned into edited shorts." },
+      { t: "Founders and small businesses", d: "Product, offer and update videos without hiring an editor." },
+    ],
+    faqs: [
+      { q: "What is a talking-head video?", a: "A video where one person speaks to the camera: a tip, an opinion, a lesson, a review. It is the most common format on Reels, Shorts and TikTok, and the one that needs the most editing to keep people watching." },
+      { q: "What does Zera add to a talking-head video?", a: "In one run: stock B-roll where you describe something, animated motion graphics (titles, lists, numbers, charts) for the points you make, punch-in zooms on key lines, and word-by-word captions, all timed to your words." },
+      { q: "Do I need a script or a prompt?", a: "No. Zera works from what you say in the video. You can add a short note if you want to steer the edit." },
+      { q: "Can I change what the AI did?", a: "Yes. Every B-roll clip, graphic, zoom and caption is its own item on the timeline, so you can trim, replace, move or delete any of it before you export." },
+      { q: "Which languages does it understand?", a: "English, Hindi and Hinglish speech. Captions can be written in English, in Hindi (Devanagari) or in Hinglish (Roman letters)." },
+      { q: "How long can my video be?", a: "From 4 seconds up to three minutes. For a longer recording, cut the part you want first in the editor, then run the AI on it." },
+      { q: "Is there a watermark?", a: "No. Exports have no watermark, on the free plan too." },
       { q: "Is it available on iPhone?", a: "Not yet. Zera Studio is on Android, through Google Play." },
     ],
   },

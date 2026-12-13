@@ -2,6 +2,7 @@
 // The site's layout (2026-10-13): nav, full-screen menu and the motion runtime. SEO tags match
 // BaseLayout's, plus a social card per page (`image`, from public/og/) so each link preview shows its own page.
 import { playUrl, siteConfig } from "@/config/site";
+import { graph, type Node } from "@/config/schema";
 import Beacon from "@/components/Beacon.astro";
 import { features } from "@/components/site/features";
 import "@fontsource-variable/inter";
@@ -12,7 +13,14 @@ import "@/styles/site.css";
 interface Props {
   title?: string;
   description?: string;
+  /** A whole JSON-LD document of the page's own. Without it, every indexable page gets the shared graph below. */
   jsonLd?: string;
+  /**
+   * The page's structured data (`config/schema.ts`): every indexable page carries the company, founder, website and
+   * app nodes plus a WebPage node for itself, dated from `config/pages.mjs`. `extra` adds the page's own nodes (FAQ,
+   * breadcrumb, article).
+   */
+  schema?: { type?: string; aboutApp?: boolean; breadcrumb?: string; extra?: Node[] };
   /** Images to fetch first; `media` keeps a phone from fetching the desktop one (and back). */
   preload?: (string | { href: string; media: string })[];
   /** This page's social card (1200×630, under public/og/, made by scripts/generate-og-images.mjs). */
@@ -26,6 +34,7 @@ const {
   title = `${siteConfig.shortName} — AI Video Editor for Creators`,
   description = siteConfig.description,
   jsonLd,
+  schema = {},
   preload = [],
   image = siteConfig.ogImage,
   imageAlt = title,
@@ -34,6 +43,9 @@ const {
 const isHome = Astro.url.pathname === "/";
 const canonical = new URL(Astro.url.pathname, siteConfig.url).toString();
 const ogImageUrl = new URL(image, siteConfig.url).toString();
+const ld = noindex
+  ? undefined
+  : jsonLd ?? graph({ path: Astro.url.pathname, title, description, image, type: schema.type, aboutApp: schema.aboutApp, breadcrumb: schema.breadcrumb }, schema.extra);
 // The menu leads to the feature pages from everywhere (they carry the detail, and every page linking to them is how
 // search engines learn they matter); pricing and the FAQ live on the home page.
 const links = [
@@ -72,7 +84,7 @@ const roll = (t: string) => `<span>${t}</span><span aria-hidden="true">${t}</spa
     <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="theme-color" content="#0e0e11" />
     {preload.map((p) => (typeof p === "string" ? <link rel="preload" as="image" href={p} /> : <link rel="preload" as="image" href={p.href} media={p.media} />))}
-    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
+    {ld && <script is:inline type="application/ld+json" set:html={ld} />}
   </head>
   <body>
     <header class="nav" id="nav">

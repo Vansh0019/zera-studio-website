@@ -1,0 +1,117 @@
+---
+// About Zera Studio (2026-12-13): the facts about the app and the company in one place, said plainly, for people and
+// for the assistants that answer "what is Zera Studio?" (ChatGPT has sent most of the site's visitors). Every line is
+// a fact from `config/site.ts`, `features.ts` or the legal pages; nothing here is new about the app.
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import Footer from "@/components/site/Footer.astro";
+import { audience, playUrl, pricing, reel, siteConfig } from "@/config/site";
+import { breadcrumb } from "@/config/schema";
+import { pageDate } from "@/config/pages.mjs";
+import { features } from "@/components/site/features";
+
+const path = "/about/";
+const crumbs = breadcrumb(path, "About");
+const updated = pageDate(path)!;
+const updatedText = new Date(`${updated}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+const facts: [string, string][] = [
+  ["What it is", "An AI video editor app for Android"],
+  ["Made for", "Creators who talk to the camera: Reels, Shorts, YouTube and TikTok videos, lessons, reviews, podcast clips"],
+  ["What the AI does", "Listens to a talking video and adds stock B-roll, motion graphics (titles, lists, numbers, charts), punch-in zooms and word-by-word captions, timed to the words"],
+  ["The editor", "A multi-track timeline with keyframes, masking, filters, speed from 0.25× to 4×, picture-in-picture, transitions, animated text and music"],
+  ["Export", "480p to 4K, at 30 or 60 fps, free, with no watermark"],
+  ["Languages", "Understands English, Hindi and Hinglish speech; writes captions in English, Hindi (Devanagari) or Hinglish (Roman letters)"],
+  ["Price", `Editor and export free (with ads). ${pricing.welcomeCredits} credits once per phone for the AI. Plans from ${pricing.basic.price} a month in India; Google Play shows local prices`],
+  ["AI cost", `AI B-roll ${reel.credits} credits a ${reel.seconds}-second reel; captions 1 credit a minute (3 for Hinglish)`],
+  ["Platform", "Android, on Google Play. No iPhone version yet"],
+  ["Made by", `${siteConfig.companyLegalName}, India`],
+  ["Founder", `${siteConfig.founder.name}, ${siteConfig.founder.title}`],
+  ["Who uses it", `${audience.signups[0].toUpperCase()}${audience.signups.slice(1)} people have signed up (${audience.asOf}). More than half of those who answered the app's own survey call themselves content creators, and Instagram and YouTube are where most of them post`],
+  ["Age", "For adults aged 18 and over"],
+];
+---
+<SiteLayout
+  title="About Zera Studio: the AI Video Editor by ZERA AI"
+  description="Zera Studio is an AI video editor for Android by ZERA AI, India: B-roll, motion graphics, zooms and captions for talking videos. Facts, price, contact."
+  image="/og/about.png"
+  schema={{ type: "AboutPage", aboutApp: true, breadcrumb: String(crumbs["@id"]), extra: [crumbs] }}
+>
+  <main>
+    <section class="ab-hero wrap">
+      <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Zera Studio</a><span aria-hidden="true">/</span><span aria-current="page">About</span><span class="ab-upd">Updated <time datetime={updated}>{updatedText}</time></span></nav>
+      <h1 class="d ab-h1" data-split>About Zera Studio</h1>
+      <p class="lead ab-lead">
+        Zera Studio is an AI video editor for Android, made by {siteConfig.companyLegalName} in India. It is built for one kind of video: a person talking to the camera. You film yourself, Zera listens to every word and adds the B-roll, motion graphics, zooms and captions, and the whole edit opens on a real timeline you can change.
+      </p>
+      <div class="ab-cta">
+        <a class="btn" href={playUrl("about")} data-magnetic><span class="roll"><span>Get it on Google Play</span><span aria-hidden="true">Get it on Google Play</span></span></a>
+        <a class="btn line" href="/"><span class="roll"><span>See what it does</span><span aria-hidden="true">See what it does</span></span></a>
+      </div>
+    </section>
+
+    <section class="wrap ab-sec">
+      <p class="chap-idx"><b>01</b><i></i><span class="label">At a glance</span></p>
+      <dl class="ab-facts" data-reveal>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+
+    <section class="wrap ab-sec ab-two">
+      <div data-reveal>
+        <p class="chap-idx"><b>02</b><i></i><span class="label">Why it exists</span></p>
+        <p class="ab-p">Most short videos are someone talking to a phone. Making one watchable takes an editor hours: B-roll to find, captions to type, zooms to keyframe, graphics to animate. Zera does that first pass in minutes, from the words themselves, and leaves every choice open on the timeline, so creators who make everything on their phone can post more without a laptop or an editor.</p>
+      </div>
+      <div data-reveal>
+        <p class="chap-idx"><b>03</b><i></i><span class="label">Your videos</span></p>
+        <p class="ab-p">Your projects are stored on your phone, not on our servers, and videos you edit only in the manual editor stay there. What happens to a video you send to the AI, how long anything is kept and how to delete your account are set out in the <a href="/privacy-policy/">Privacy Policy</a>, the <a href="/ai-use/">AI Use Policy</a> and on the <a href="/account-deletion/">account deletion page</a>. Zera edits videos; it does not generate people.</p>
+      </div>
+    </section>
+
+    <section class="wrap ab-sec">
+      <p class="chap-idx"><b>04</b><i></i><span class="label">What Zera does, page by page</span></p>
+      <ul class="ab-links">
+        {features.map((f) => <li><a href={`/${f.slug}/`}><span class="d-x">{f.menu}</span><small>{f.h1}</small><i aria-hidden="true">→</i></a></li>)}
+        <li><a href="/free-video-editor-no-watermark/"><span class="d-x">No-watermark editors</span><small>Free video editors with no watermark, compared</small><i aria-hidden="true">→</i></a></li>
+        <li><a href="/capcut-alternative-india/"><span class="d-x">CapCut alternatives</span><small>CapCut alternatives in India, compared honestly</small><i aria-hidden="true">→</i></a></li>
+      </ul>
+    </section>
+
+    <section class="wrap ab-sec ab-end">
+      <p class="chap-idx"><b>05</b><i></i><span class="label">Contact</span></p>
+      <dl class="ab-facts">
+        <div><dt>Support</dt><dd><a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></dd></div>
+        <div><dt>Business and press</dt><dd><a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a></dd></div>
+        <div><dt>Feedback</dt><dd><a href={`mailto:${siteConfig.feedbackEmail}`}>{siteConfig.feedbackEmail}</a></dd></div>
+        <div><dt>Elsewhere</dt><dd><a href={siteConfig.playStoreUrl} rel="noopener">Google Play</a> · <a href={siteConfig.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={siteConfig.companyLinkedin} target="_blank" rel="noopener">LinkedIn</a> · <a href={siteConfig.founder.linkedin} target="_blank" rel="noopener">The founder on LinkedIn</a></dd></div>
+      </dl>
+    </section>
+  </main>
+  <Footer />
+</SiteLayout>
+
+<style>
+  .ab-hero { padding-top: calc(var(--nav-h) + clamp(24px, 4vw, 60px)); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .crumbs a:hover { color: var(--paper); }
+  .ab-upd { margin-left: auto; color: var(--dim); }
+  @media (max-width: 560px) { .ab-upd { margin-left: 0; flex-basis: 100%; } }
+  .ab-h1 { font-size: clamp(54px, 8.4vw, 160px); max-width: 14ch; }
+  .ab-lead { margin-top: 28px; max-width: 64ch; }
+  .ab-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .ab-sec { padding-top: clamp(80px, 10vw, 150px); }
+  .ab-facts { display: grid; gap: 1px; margin-top: 26px; background: var(--line); border-radius: 20px; overflow: hidden; }
+  .ab-facts div { display: grid; grid-template-columns: minmax(120px, 0.45fr) 1fr; gap: 16px; padding: 18px 22px; background: var(--ink-2); }
+  .ab-facts dt { color: var(--muted); }
+  .ab-facts dd { font-weight: 550; line-height: 1.5; }
+  .ab-facts a { color: var(--paper); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+  .ab-two { display: grid; gap: clamp(40px, 5vw, 80px); }
+  .ab-p { margin-top: 22px; max-width: 62ch; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.55; color: var(--muted); }
+  .ab-p a { color: var(--paper); text-decoration: underline; }
+  .ab-links { list-style: none; margin-top: 26px; border-top: 1px solid var(--line); }
+  .ab-links a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name arrow" "sub arrow"; gap: 6px 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .ab-links .d-x { grid-area: name; font-size: clamp(24px, 2.4vw, 38px); transition: color 0.3s; }
+  .ab-links small { grid-area: sub; color: var(--muted); font-size: 15px; }
+  .ab-links i { grid-area: arrow; font-style: normal; font-size: clamp(24px, 2.4vw, 36px); transition: transform 0.5s var(--out); }
+  @media (hover: hover) { .ab-links a:hover .d-x { color: var(--zera-hi); } .ab-links a:hover i { transform: translateX(10px); } }
+  .ab-end { padding-bottom: 20px; }
+  @media (max-width: 560px) { .ab-facts div { grid-template-columns: 1fr; gap: 6px; } }
+  @media (min-width: 1000px) { .ab-two { grid-template-columns: 1fr 1fr; } }
+</style>

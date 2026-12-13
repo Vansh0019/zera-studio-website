@@ -1,0 +1,10 @@
+---
+import FeaturePage from "@/components/site/FeaturePage.astro";
+import Editor from "@/components/site/Editor.astro";
+---
+<FeaturePage
+  slug="talking-head-video-editor"
+  demo={{ kind: "pair", a: { poster: "/media/site/hero_raw.webp", src: "/media/site/hero_raw_m.mp4", label: "Before: one take, talking" }, b: { poster: "/media/site/hero_edit.webp", src: "/media/site/hero_edit_m.mp4", label: "After: Zera's edit" } }}
+>
+  <Editor slot="showcase" bare />
+</FeaturePage>
