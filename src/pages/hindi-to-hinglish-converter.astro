@@ -1,0 +1,322 @@
+---
+// Free Hindi to Hinglish converter (2026-12-15): Devanagari text or a subtitle file (.srt, .vtt) to Roman letters, the
+// way creators type them. A free tool people search for ("hindi to hinglish", "hindi subtitles to hinglish"), close to
+// what the app sells (Hinglish captions from your voice), and honest about the difference: this page spells text you
+// already have; the app listens to a video. It runs the app's own rule (`lib/devanagari-roman.ts`) in the browser:
+// nothing is uploaded, nothing is stored, no AI call, no cost. The examples below are converted at build time by the
+// same function, so the page can never show output the tool wouldn't give.
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import Footer from "@/components/site/Footer.astro";
+import Faq from "@/components/site/Faq.astro";
+import { playUrl, pricing, siteConfig } from "@/config/site";
+import { breadcrumb, faqPage, ids } from "@/config/schema";
+import { pageDate } from "@/config/pages.mjs";
+import { hinglish } from "@/lib/devanagari-roman";
+
+const PATH = "/hindi-to-hinglish-converter/";
+const UPDATED = pageDate(PATH)!;
+const UPDATED_TEXT = new Date(`${UPDATED}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const url = `${siteConfig.url}${PATH}`;
+const hinglishRate = pricing.costs.find((c) => c.feature.startsWith("Hinglish"))!;
+
+const SAMPLE = "दोस्तों, आज मैं आपको बताऊंगा कि वायरल रील कैसे बनाते हैं। ये तीन स्टेप्स फॉलो करो और फर्क खुद देखो।";
+const examples = [
+  "क्या बात है!",
+  "मैं नहीं जानता",
+  "ये ट्रिक आपके लिए है",
+  "अगर आप रोज़ वीडियो बनाते हो",
+  "हमारी ज़िंदगी में मेहनत सबसे ज़रूरी है",
+  "कंटेंट क्रिएटर्स के लिए तीन टिप्स",
+].map((hi) => ({ hi, en: hinglish(hi) }));
+
+const faqs = [
+  { q: "What is Hinglish?", a: "Hindi written in Roman (English) letters, often mixed with English words: \"kya baat hai\" instead of \"क्या बात है\". It is how most people type Hindi in chats, comments and Reels captions." },
+  { q: "Is this a translator?", a: "No. It changes the script, not the language: Hindi stays Hindi, written in Roman letters. To change Hindi into English, you need a translator." },
+  { q: "Is the converter free?", a: "Yes. No sign-up, no limit and no watermark on anything. It runs in your browser, so it also works for long texts and whole subtitle files." },
+  { q: "Is my text uploaded anywhere?", a: "No. The conversion happens on your phone or computer, in the page itself. Your text and files are not sent to any server and are not saved." },
+  { q: "Can I convert Hindi subtitles (.srt or .vtt) to Hinglish?", a: "Yes. Pick the file under \"Subtitle file\": the numbers and timings stay exactly as they are, only the Hindi words change, and you download the new file with -hinglish in its name." },
+  { q: "Why does an English word come out spelled by its sound?", a: "When English is written in Devanagari (like वायरल), the converter can only read the sounds. It knows a few hundred words creators say often (viral, content, followers, reel, editing…), but a rarer one can come out by sound. Fix it by hand; it is usually one or two words." },
+  { q: "Does it work for Marathi, Nepali or Sanskrit?", a: "They use the same Devanagari letters, so you will get readable Roman text, but the spelling follows Hindi pronunciation. Urdu (written in Arabic script) is not supported." },
+  { q: "How do I get Hinglish captions on a video without typing?", a: `Use an app that listens to your voice. In Zera Studio (Android), you pick a video of you talking and choose Hinglish: the AI writes word-by-word captions in Roman letters, timed to your words, and you can edit every word. Hinglish captions use ${hinglishRate.amount} ${hinglishRate.unit}; every new phone gets ${pricing.welcomeCredits} free credits once.` },
+];
+
+const crumbs = breadcrumb(PATH, "Hindi to Hinglish converter");
+const tool = {
+  "@type": "WebApplication",
+  "@id": `${url}#tool`,
+  name: "Hindi to Hinglish Converter",
+  url,
+  description: "Converts Hindi in Devanagari, and Hindi subtitle files (.srt, .vtt), into Hinglish in Roman letters, in the browser.",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any (runs in a web browser)",
+  browserRequirements: "Requires JavaScript.",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  inLanguage: ["hi", "en"],
+  publisher: { "@id": ids.organization },
+  mainEntityOfPage: { "@id": `${url}#page` },
+};
+const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l.1.1L13.8 12.2v-.3L3.7 1.7l-.1.1Zm13.6 13.8-3.4-3.4v-.3l3.4-3.4.1.1 4 2.3c1.1.6 1.1 1.7 0 2.4l-4 2.3h-.1Zm-.1.1L13.6 12 3.6 22.2c.4.4 1 .4 1.7.1l11.8-6.6M17.1 8.3 5.3 1.6C4.6 1.2 4 1.3 3.6 1.7L13.6 12l3.5-3.7Z"/></svg>`;
+---
+<SiteLayout
+  title="Hindi to Hinglish Converter: Free, Works With SRT Files"
+  description="Paste Hindi in Devanagari and get Hinglish in Roman letters, the way creators type it. Converts .srt and .vtt subtitle files too. Free, in your browser."
+  image="/og/hindi-to-hinglish-converter.png"
+  schema={{ breadcrumb: String(crumbs["@id"]), extra: [tool, crumbs, faqPage(PATH, faqs)] }}
+>
+  <main>
+    <section class="tl-hero wrap">
+      <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Zera Studio</a><span aria-hidden="true">/</span><span>Free tools</span><span aria-hidden="true">/</span><span aria-current="page">Hindi to Hinglish</span></nav>
+      <h1 class="d tl-h1">Hindi to Hinglish converter</h1>
+      <p class="lead tl-lead">Paste Hindi written in Devanagari and get it in Roman letters, the way people actually type it: <b>kya baat hai</b>, not <i>kyā bāt hai</i>. Works on subtitle files too. Free, no sign-up, and your text never leaves your device.</p>
+    </section>
+
+    <section class="wrap tl-tool" aria-label="Converter">
+      <div class="tl-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-text" aria-selected="true" aria-controls="pane-text">Text</button>
+        <button type="button" role="tab" id="tab-file" aria-selected="false" aria-controls="pane-file" tabindex="-1">Subtitle file (.srt, .vtt)</button>
+      </div>
+
+      <div id="pane-text" role="tabpanel" aria-labelledby="tab-text" class="tl-pane">
+        <div class="tl-io">
+          <label class="tl-box">
+            <span class="label">Hindi (Devanagari)</span>
+            <textarea id="hi-in" rows="7" lang="hi" spellcheck="false" placeholder="यहाँ हिंदी पेस्ट करें…" data-sample={SAMPLE}></textarea>
+          </label>
+          <label class="tl-box">
+            <span class="label">Hinglish (Roman letters)</span>
+            <textarea id="hi-out" rows="7" readonly placeholder="Your Hinglish shows up here as you type."></textarea>
+          </label>
+        </div>
+        <div class="tl-actions">
+          <button type="button" class="tl-btn main" id="hi-copy" disabled>Copy Hinglish</button>
+          <button type="button" class="tl-btn" id="hi-sample">Try an example</button>
+          <button type="button" class="tl-btn" id="hi-clear">Clear</button>
+          <span class="tl-status" id="hi-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="pane-file" role="tabpanel" aria-labelledby="tab-file" class="tl-pane" hidden>
+        <label class="tl-drop" id="sub-drop">
+          <input type="file" id="sub-file" accept=".srt,.vtt,.txt,.ass,.ssa,text/plain,text/vtt" />
+          <span class="d-x">Choose a subtitle file</span>
+          <span class="tl-dim">.srt, .vtt, .ass or .txt, in UTF-8. Timings and numbers stay exactly as they are.</span>
+        </label>
+        <div class="tl-result" id="sub-result" hidden>
+          <p class="tl-status" id="sub-status" role="status" aria-live="polite"></p>
+          <pre class="tl-pre" id="sub-preview"></pre>
+          <div class="tl-actions">
+            <a class="tl-btn main" id="sub-dl" href="#" download>Download Hinglish file</a>
+            <button type="button" class="tl-btn" id="sub-again">Convert another file</button>
+          </div>
+        </div>
+      </div>
+      <p class="tl-private">Runs in your browser: nothing is uploaded or saved.</p>
+    </section>
+
+    <section class="wrap tl-sec">
+      <div class="tl-app">
+        <div>
+          <p class="label">Making a Reel?</p>
+          <h2 class="d tl-h2">Skip the typing.</h2>
+          <p class="tl-app-p">Zera Studio listens to a video of you talking and writes <b>word-by-word Hinglish captions</b>, timed to your voice. It can add B-roll, motion graphics and zooms in the same run. Then you edit any word and export in up to 4K, with no watermark.</p>
+        </div>
+        <div class="tl-app-cta">
+          <a class="btn" href={playUrl("hinglish-converter")} data-magnetic><Fragment set:html={playIcon} /><span class="roll"><span>Get Zera on Google Play</span><span aria-hidden="true">Get Zera on Google Play</span></span></a>
+          <span class="tl-dim">Android · {pricing.welcomeCredits} free credits on day one · <a href="/hinglish-captions/">How Hinglish captions work</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap tl-sec">
+      <p class="chap-idx"><b>01</b><i></i><span class="label">Examples</span></p>
+      <h2 class="d tl-h2">What you get.</h2>
+      <p class="tl-note">Converted by the tool above, as it works today.</p>
+      <table class="tl-table">
+        <thead><tr><th scope="col">Hindi</th><th scope="col">Hinglish</th></tr></thead>
+        <tbody>{examples.map((e) => <tr><td lang="hi">{e.hi}</td><td>{e.en}</td></tr>)}</tbody>
+      </table>
+    </section>
+
+    <section class="wrap tl-sec">
+      <p class="chap-idx"><b>02</b><i></i><span class="label">How it works</span></p>
+      <h2 class="d tl-h2">Spelled like people type.</h2>
+      <ul class="tl-list">
+        <li><b>Letter by letter, then like speech.</b> It reads each Devanagari syllable, then drops the silent "a" the way Hindi is spoken: करना is <i>karna</i>, not <i>karana</i>.</li>
+        <li><b>Common words, the common way.</b> है is <i>hai</i>, नहीं is <i>nahi</i>, तो is <i>toh</i>, लिए is <i>liye</i>: the spellings you see in comments and captions, not a dictionary's.</li>
+        <li><b>English words come back as English.</b> A few hundred words creators say all the time (वायरल, कंटेंट, फॉलोअर्स, एडिटिंग) come out as <i>viral, content, followers, editing</i>.</li>
+        <li><b>Subtitles stay in sync.</b> In a subtitle file only the Hindi changes: numbers, timings and styling lines are left exactly as they were.</li>
+      </ul>
+      <p class="tl-note">It is the same rule Zera Studio's AI captions fall back on. It follows rules, not AI, so a rare English word or a name can come out spelled by its sound: check the result before you post it.</p>
+    </section>
+
+    <Faq items={faqs} idx="03" />
+
+    <section class="wrap tl-sec tl-end">
+      <p class="tl-updated">Updated <time datetime={UPDATED}>{UPDATED_TEXT}</time> · Made by ZERA AI, the makers of <a href="/">Zera Studio</a>. Something converted wrong? Write to <a href={`mailto:${siteConfig.feedbackEmail}`}>{siteConfig.feedbackEmail}</a> with the word.</p>
+      <p class="tl-more">More free tools: <a href="/teleprompter/">Online teleprompter with camera</a></p>
+    </section>
+  </main>
+  <Footer />
+</SiteLayout>
+
+<script>
+  import { hinglish, devanagariWords } from "@/lib/devanagari-roman";
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  // Tabs.
+  const tabs = [$("tab-text"), $("tab-file")];
+  const panes = [$("pane-text"), $("pane-file")];
+  const select = (i: number) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute("aria-selected", String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+      panes[j].hidden = i !== j;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = (i + 1) % 2;
+      select(n);
+      tabs[n].focus();
+    });
+  });
+
+  // Text.
+  const input = $<HTMLTextAreaElement>("hi-in");
+  const output = $<HTMLTextAreaElement>("hi-out");
+  const copy = $<HTMLButtonElement>("hi-copy");
+  const status = $("hi-status");
+  const run = () => {
+    output.value = hinglish(input.value);
+    copy.disabled = !output.value.trim();
+    const n = devanagariWords(input.value);
+    status.textContent = n ? `${n} Hindi ${n === 1 ? "word" : "words"} converted` : "";
+  };
+  input.addEventListener("input", run);
+  $("hi-sample").addEventListener("click", () => {
+    input.value = input.dataset.sample ?? "";
+    run();
+  });
+  $("hi-clear").addEventListener("click", () => {
+    input.value = "";
+    run();
+    input.focus();
+  });
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+    } catch {
+      output.select();
+      document.execCommand("copy");
+    }
+    status.textContent = "Copied";
+  });
+
+  // Subtitle files.
+  const file = $<HTMLInputElement>("sub-file");
+  const drop = $("sub-drop");
+  const result = $("sub-result");
+  const subStatus = $("sub-status");
+  const preview = $("sub-preview");
+  const dl = $<HTMLAnchorElement>("sub-dl");
+  let blobUrl = "";
+  const convert = async (f: File) => {
+    const text = await f.text();
+    const out = hinglish(text);
+    const n = devanagariWords(text);
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(new Blob([out], { type: "text/plain;charset=utf-8" }));
+    const dot = f.name.lastIndexOf(".");
+    dl.href = blobUrl;
+    dl.download = dot > 0 ? `${f.name.slice(0, dot)}-hinglish${f.name.slice(dot)}` : `${f.name}-hinglish.srt`;
+    subStatus.textContent = n
+      ? `${f.name}: ${n} Hindi ${n === 1 ? "word" : "words"} converted. Preview:`
+      : `${f.name} has no Hindi in Devanagari letters, so nothing changed. Is it saved in UTF-8?`;
+    preview.textContent = out.split(/\r?\n/).slice(0, 14).join("\n");
+    result.hidden = false;
+    drop.hidden = true;
+  };
+  file.addEventListener("change", () => {
+    if (file.files?.[0]) convert(file.files[0]);
+  });
+  drop.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    drop.classList.add("over");
+  });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => {
+    e.preventDefault();
+    drop.classList.remove("over");
+    const f = e.dataTransfer?.files?.[0];
+    if (f) convert(f);
+  });
+  $("sub-again").addEventListener("click", () => {
+    file.value = "";
+    result.hidden = true;
+    drop.hidden = false;
+    file.click();
+  });
+</script>
+
+<style>
+  .tl-hero { padding-top: calc(var(--nav-h) + clamp(24px, 4vw, 60px)); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .crumbs a:hover { color: var(--paper); }
+  .tl-h1 { font-size: clamp(48px, 7.2vw, 140px); max-width: 14ch; }
+  .tl-lead { margin-top: 24px; max-width: 60ch; }
+  .tl-lead b { color: var(--paper); }
+
+  .tl-tool { margin-top: clamp(28px, 4vw, 48px); }
+  .tl-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tl-tabs button { padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--muted); font-weight: 600; font-size: 15px; }
+  .tl-tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: none; }
+  .tl-pane { margin-top: 16px; }
+  .tl-io { display: grid; gap: 14px; }
+  .tl-box { display: grid; gap: 8px; }
+  .tl-box textarea { width: 100%; min-height: 170px; padding: 16px; border: 0; border-radius: 18px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--paper); font: 500 18px/1.55 var(--body); resize: vertical; }
+  .tl-box textarea:focus-visible { outline: 2px solid var(--zera-hi); outline-offset: 0; }
+  #hi-out { box-shadow: inset 0 0 0 1px rgba(76, 154, 255, 0.45); }
+  .tl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+  .tl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--paper); font-weight: 600; font-size: 15px; }
+  .tl-btn.main { background: var(--zera, #1d74d9); box-shadow: none; color: #fff; }
+  .tl-btn:disabled { opacity: 0.45; cursor: default; }
+  .tl-status { color: var(--muted); font-size: 14px; }
+  .tl-private { margin-top: 14px; color: var(--dim); font-size: 13.5px; }
+  .tl-drop { position: relative; display: grid; gap: 8px; place-items: center; text-align: center; padding: 44px 20px; border-radius: 18px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); cursor: pointer; }
+  .tl-drop[hidden] { display: none; }
+  .tl-drop.over { box-shadow: inset 0 0 0 2px var(--zera-hi); }
+  .tl-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .tl-drop .d-x { font-size: 22px; }
+  .tl-dim { color: var(--dim); font-size: 14px; }
+  .tl-dim a { color: var(--muted); text-decoration: underline; }
+  .tl-pre { margin-top: 10px; max-height: 320px; overflow: auto; padding: 16px; border-radius: 14px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--paper); font: 14px/1.6 var(--mono); white-space: pre-wrap; }
+
+  .tl-sec { padding-top: clamp(70px, 9vw, 130px); }
+  .tl-h2 { font-size: clamp(44px, 6.4vw, 120px); margin-top: 14px; }
+  .tl-note { margin-top: 16px; max-width: 70ch; color: var(--muted); font-size: 15px; }
+  .tl-app { display: grid; gap: 24px; padding: clamp(26px, 4vw, 50px); border-radius: 26px; background: #13243b; box-shadow: inset 0 0 0 1px rgba(76, 154, 255, 0.3); }
+  .tl-app .tl-h2 { margin-top: 10px; }
+  .tl-app-p { margin-top: 16px; max-width: 60ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 20px); }
+  .tl-app-p b { color: var(--paper); }
+  .tl-app-cta { display: grid; gap: 12px; align-content: end; justify-items: start; }
+  .tl-table { width: 100%; max-width: 900px; margin-top: 22px; border-collapse: collapse; font-size: 17px; }
+  .tl-table th, .tl-table td { padding: 14px 12px 14px 0; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tl-table th { font: 600 11px/1.3 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .tl-table td:last-child { color: var(--zera-hi); font-weight: 600; }
+  .tl-list { list-style: none; margin-top: 22px; border-top: 1px solid var(--line); }
+  .tl-list li { padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; max-width: 80ch; }
+  .tl-list b { color: var(--paper); }
+  .tl-end { padding-bottom: 10px; }
+  .tl-updated, .tl-more { color: var(--dim); font-size: 14px; max-width: 90ch; }
+  .tl-more { margin-top: 10px; }
+  .tl-updated a, .tl-more a { color: var(--muted); text-decoration: underline; }
+
+  @media (min-width: 900px) {
+    .tl-io { grid-template-columns: 1fr 1fr; }
+    .tl-app { grid-template-columns: 1.4fr 1fr; align-items: end; }
+  }
+</style>
