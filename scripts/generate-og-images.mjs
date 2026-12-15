@@ -33,6 +33,8 @@ const PAGES = [
   { id: "talking-head-video-editor", path: "/talking-head-video-editor/", label: "Talking-head videos", headline: "An AI editor|for talking-head|videos", phone: "hero_edit.webp" },
   { id: "ai-motion-graphics", path: "/ai-motion-graphics/", label: "AI motion graphics", headline: "Motion graphics|made from|your words", phone: "broll_edit.webp" },
   { id: "free-video-editor-no-watermark", path: "/free-video-editor-no-watermark/", label: "An honest comparison · 2026", headline: "Free editors|with no|watermark" },
+  { id: "teleprompter", path: "/teleprompter/", label: "Free tool · in your browser", headline: "Free online|teleprompter|with camera" },
+  { id: "hindi-to-hinglish-converter", path: "/hindi-to-hinglish-converter/", label: "Free tool · in your browser", headline: "Hindi to|Hinglish|converter" },
   { id: "about", path: "/about/", label: "About", headline: "About|Zera Studio", phone: "app_home.webp", app: true },
   { id: "privacy-policy", path: "/privacy-policy/", label: "Legal & Privacy", headline: "Privacy|Policy" },
   { id: "terms", path: "/terms/", label: "Legal", headline: "Terms of|Service" },
