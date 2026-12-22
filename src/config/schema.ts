@@ -86,7 +86,7 @@ const app: Node = {
   isAccessibleForFree: true,
   inLanguage: "en",
   image: `${siteConfig.url}${siteConfig.logo}`,
-  screenshot: ["app_home", "app_hub", "app_welcome"].map((s) => `${siteConfig.url}/media/site/${s}.webp`),
+  screenshot: ["app_home_new"].map((s) => `${siteConfig.url}/media/site/${s}.webp`),
   featureList: featureFacts,
   publisher: { "@id": ids.organization },
   author: { "@id": ids.organization },

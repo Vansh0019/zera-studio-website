@@ -1,0 +1,20 @@
+---
+const tools = ["Trim, split and speed curves", "Text, music and voice clean-up", "Background removal and green screen", "Relight your face after recording", "4K export, no watermark"];
+---
+<section class="ch" id="editor">
+  <div class="wrap sec-in ch-in">
+    <div class="ch-t">
+      <h2 class="d sec-h" data-split>Change any of it</h2>
+      <p class="sec-p" data-reveal>An AI Edit is not a finished file. It opens in a full editor, on layers you can move, trim or delete.</p>
+    </div>
+    <ul data-reveal>{tools.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .ch { padding-bottom: clamp(64px, 9vw, 130px); scroll-margin-top: 90px; }
+  .ch-in { display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 96px); }
+  .ch-t, ul { flex: 1 1 340px; min-width: 0; }
+  ul { list-style: none; border-bottom: 1px solid var(--line); font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.35; }
+  li { padding: 17px 0; border-top: 1px solid var(--line); }
+</style>

@@ -1,0 +1,30 @@
+---
+// Four of the app's caption looks on real frames. Hinglish here is the product's output, not the site's voice.
+const M = "/media/site";
+---
+<section class="ivory sec" id="captions">
+  <div class="wrap sec-in">
+    <h2 class="d sec-h" data-split>Captions the way you speak</h2>
+    <p class="sec-p" data-reveal>English, Hindi, or Hinglish in Roman letters. Pick a style, then change any word, font or colour.</p>
+    <div class="cs" data-reveal>
+      <figure><img src={`${M}/cap_1.webp`} alt="Caption style with the spoken word in an amber box" width="640" height="1138" loading="lazy" decoding="async" /><figcaption class="c-box">aaj ka <b>topic</b></figcaption></figure>
+      <figure><img src={`${M}/cap_0.webp`} alt="Caption style in tall capitals" width="640" height="1138" loading="lazy" decoding="async" /><figcaption class="c-tall d">Sirf ek<br />trick</figcaption></figure>
+      <figure><img src={`${M}/cap_3.webp`} alt="Caption style on a black strip" width="640" height="1138" loading="lazy" decoding="async" /><figcaption class="c-strip"><span>ye galti mat karna</span></figcaption></figure>
+      <figure><img src={`${M}/cap_2.webp`} alt="Caption style in italics" width="640" height="1138" loading="lazy" decoding="async" /><figcaption class="c-it">watch till <b>the end</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: clamp(8px, 1.2vw, 16px); margin-top: clamp(32px, 4vw, 56px); }
+  @media (max-width: 699px) { .cs { grid-template-columns: 1fr 1fr; } }
+  figure { position: relative; aspect-ratio: 9 / 15; border-radius: 8px; overflow: hidden; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { position: absolute; left: 6%; right: 6%; bottom: 20%; text-align: center; color: #fff; font-size: clamp(20px, 2.3vw, 31px); line-height: 1.15; }
+  .c-box { font-weight: 800; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+  .c-box b { padding: 0 7px; border-radius: 5px; background: var(--zera); color: var(--on); font-weight: inherit; text-shadow: none; }
+  .c-tall { font-size: clamp(34px, 3.9vw, 53px); line-height: 0.9; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6); }
+  .c-strip span { padding: 5px 12px; background: #0b0908; color: #f3ede3; font-size: 0.85em; font-weight: 500; line-height: 1.6; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .c-it { font-weight: 700; font-style: italic; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); }
+  .c-it b { color: var(--zera); font-weight: inherit; }
+</style>

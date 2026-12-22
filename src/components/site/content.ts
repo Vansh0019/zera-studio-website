@@ -1,4 +1,4 @@
-import { picturesFor, pricing, reel, reelCount, reelsFor, siteConfig } from "@/config/site";
+import { pricing, reel, reelsFor, siteConfig } from "@/config/site";
 
 /**
  * Words on the site, in one place. Facts here must match the app and the server
@@ -10,7 +10,7 @@ export const faqs = [
   {
     question: "What is Zera Studio?",
     answer:
-      "An AI video editor for Android, made for creators who talk to the camera. Pick a video of you talking and the AI adds B-roll, motion graphics, zooms and word-by-word captions, timed to your words. Every AI edit opens in a full multi-track editor where you can change anything.",
+      "An AI video editor for Android, made for creators who talk to the camera. Pick a video of you talking and the AI adds motion graphics, zooms and word-by-word captions, timed to your words. Every AI edit opens in a full multi-track editor where you can change anything.",
   },
   {
     question: "Is it free?",
@@ -23,12 +23,12 @@ export const faqs = [
   {
     question: "How is Zera different from template apps?",
     answer:
-      "Template apps give you a ready-made look to fill in. Zera starts from your own talking video: it listens to what you say and makes the B-roll, motion graphics, zooms and captions for those words, then opens all of it on a timeline you can change.",
+      "Template apps give you a ready-made look to fill in. Zera starts from your own talking video: it listens to what you say and makes the motion graphics, zooms and captions for those words, then opens all of it on a timeline you can change.",
   },
   {
     question: "How many credits does each AI feature use?",
     answer:
-      `AI B-roll uses ${reel.credits} credits for a ${reel.seconds}-second reel, so the Basic plan's ${pricing.basic.credits} credits make about ${reelsFor(pricing.basic.credits)} reels a month. Auto captions use 1 credit per minute (3 for Hinglish). Both are charged by the second. The price is shown before you start, and a run that fails gives its credits back.`,
+      `An AI Edit uses ${reel.credits} credits for a ${reel.seconds}-second reel, so the Starter plan's ${pricing.basic.credits} credits make about ${reelsFor(pricing.basic.credits)} reels a month. Auto captions use 1 credit per minute (3 for Hinglish). Both are charged by the second. The price is shown before you start, and a run that fails gives its credits back.`,
   },
   {
     question: "Do Hinglish captions come out in Hindi script?",
@@ -41,7 +41,7 @@ export const faqs = [
   },
   {
     question: "How long can my video be?",
-    answer: "AI B-roll works on talking videos from 4 seconds up to 3 minutes. For a longer recording, cut the part you want in the editor first, then run AI B-roll on it.",
+    answer: "AI Edit works on talking videos from 4 seconds up to 3 minutes. For a longer recording, cut the part you want in the editor first, then run AI Edit on it.",
   },
   {
     question: "Which phones are supported?",
@@ -71,8 +71,10 @@ export const captionStyles = [
   { id: "jitter", name: "Jitter" },
 ];
 
+/** Named, priced and counted as in the app's store. */
 export const plans = [
-  { name: "Free", price: "₹0", per: "", lines: [`${pricing.welcomeCredits} credits once, enough for ${reelCount(pricing.welcomeCredits)}`, "Full editor and export, forever", "With ads"], cta: "Download" },
-  { name: pricing.basic.name, price: pricing.basic.price, per: "/ month", lines: [`About ${reelsFor(pricing.basic.credits)} reels a month`, `Up to ${picturesFor(pricing.basic.credits)} AI images or backgrounds`, `${pricing.basic.credits} credits, every AI feature`, "No ads"], cta: "Get Basic" },
-  { name: "Pro", price: pricing.pro[0].price, per: "/ month", lines: [`About ${reelsFor(pricing.pro[0].credits)} reels a month`, `or about ${reelsFor(pricing.pro[1].credits)} for ${pricing.pro[1].price}`, `Up to ${picturesFor(pricing.pro[0].credits)} AI images or backgrounds (${picturesFor(pricing.pro[1].credits)} on ${pricing.pro[1].price})`, "No ads"], cta: "Get Pro", hot: true },
+  { name: "Free", price: "₹0", per: "", reels: "One reel, once.", more: "Full editor and export, with ads." },
+  ...[pricing.basic, ...pricing.pro].map((p) => ({
+    name: p.name, price: p.price, per: "a month", reels: `About ${reelsFor(p.credits)} reels a month.`, more: `${p.credits.toLocaleString("en-IN")} credits, no ads.`,
+  })),
 ];

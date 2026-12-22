@@ -77,7 +77,7 @@ export const features: Feature[] = [
       ["If it fails", "The credits come back"],
       ["Result", "Opens in the editor; export from 480p to 4K"],
     ],
-    example: `A ${reel.seconds}-second reel costs ${reel.credits} credits, so the ${W} free credits every new phone gets make ${reelCount(W)}, and the Basic plan makes about ${reelsFor(pricing.basic.credits)} a month.`,
+    example: `A ${reel.seconds}-second reel costs ${reel.credits} credits, so the ${W} free credits every new phone gets make ${reelCount(W)}, and the Starter plan makes about ${reelsFor(pricing.basic.credits)} a month.`,
     who: [
       { t: "Talking-head creators", d: "Tips, explainers and opinions that need visuals between the words." },
       { t: "Coaches and teachers", d: "Lessons that land better when the screen shows what you describe." },
@@ -130,7 +130,7 @@ export const features: Feature[] = [
       ["If it fails", "The credits come back"],
       ["Templates", "None: the graphics are made for the words in each video"],
     ],
-    example: `A ${reel.seconds}-second reel costs ${reel.credits} credits for the whole edit, graphics included, so the ${W} free credits every new phone gets make ${reelCount(W)}, and the Basic plan makes about ${reelsFor(pricing.basic.credits)} a month.`,
+    example: `A ${reel.seconds}-second reel costs ${reel.credits} credits for the whole edit, graphics included, so the ${W} free credits every new phone gets make ${reelCount(W)}, and the Starter plan makes about ${reelsFor(pricing.basic.credits)} a month.`,
     who: [
       { t: "Explainers and educators", d: "Lessons and breakdowns where a title, a list or a number on screen makes the point stick." },
       { t: "Money, fitness and tech creators", d: "Videos full of figures that read better as a number or a chart." },
@@ -332,7 +332,7 @@ export const features: Feature[] = [
       ["If it fails", "The credits come back"],
       ["Editing and export", "Free, with no watermark"],
     ],
-    example: `A ${reel.seconds}-second reel costs ${reel.credits} credits, so the ${W} free credits every new phone gets make ${reelCount(W)}, and the Basic plan makes about ${reelsFor(pricing.basic.credits)} a month.`,
+    example: `A ${reel.seconds}-second reel costs ${reel.credits} credits, so the ${W} free credits every new phone gets make ${reelCount(W)}, and the Starter plan makes about ${reelsFor(pricing.basic.credits)} a month.`,
     who: [
       { t: "Reels, Shorts and TikTok creators", d: "Short talking videos that need visuals between the words to hold attention." },
       { t: "Coaches, teachers and consultants", d: "Lessons and advice that land better when the screen shows what you say." },
