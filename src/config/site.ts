@@ -102,10 +102,11 @@ export const pricing = {
   ],
   // The plans of 2026-12-22 (Starter, Pro, Studio; `.ai/PRICING.md` §0c). NOT on sale before the new app is out and they
   // are opened in Play, so this page goes live only after that.
+  // `gen`: generative credits a month, for AI B-rolls (2026-12-23).
   basic: { name: "Starter", price: "₹499", credits: 200 },
   pro: [
-    { name: "Pro", price: "₹1,249", credits: 750 },
-    { name: "Studio", price: "₹2,499", credits: 2000 }
+    { name: "Pro", price: "₹1,249", credits: 600, gen: 150 },
+    { name: "Studio", price: "₹2,499", credits: 1500, gen: 300 }
   ]
 } as const;
 

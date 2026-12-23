@@ -54,7 +54,7 @@ export default function Pricing() {
             price={p.price}
             per="/ month"
             credits={`${p.credits.toLocaleString("en-IN")} credits every month`}
-            items={[...buys(p.credits), "No ads"]}
+            items={[...buys(p.credits), `${p.gen} generative credits a month, for AI B-rolls`, "No ads"]}
             cta="Subscribe in the app"
             divided
             primary
