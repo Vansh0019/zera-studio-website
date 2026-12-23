@@ -1,0 +1,28 @@
+---
+// The in-app camera with its teleprompter (new in the update this page goes live with).
+---
+<section class="sec">
+  <div class="wrap sec-in two">
+    <div class="shot" data-reveal>
+      <img src="/media/site/cap_2.webp" alt="A creator recording with the script on screen" width="640" height="1138" loading="lazy" decoding="async" />
+      <p><span class="said">Your first three</span> <b>seconds</b> decide who stays. So start with the result.</p>
+      <span class="rec" aria-hidden="true"><i></i></span>
+    </div>
+    <div class="txt">
+      <h2 class="d sec-h" data-split>The script waits for you</h2>
+      <p class="sec-p" data-reveal>Record with a teleprompter near the lens. It follows the words you say and stops when you stop. The script never shows in your video.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .two { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 6vw, 96px); }
+  .shot { flex: 0 1 380px; min-width: 280px; margin: 0 auto; position: relative; aspect-ratio: 9 / 14; border-radius: 10px; overflow: hidden; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shot p { position: absolute; inset: 12px 12px auto; padding: 16px 16px 18px; border-radius: 10px; background: rgba(11, 9, 8, 0.86); font-size: 21px; line-height: 1.4; font-weight: 600; }
+  .said { color: #9c9184; }
+  .shot b { padding: 0 5px; border-radius: 4px; background: var(--zera); color: var(--on); font-weight: inherit; }
+  .rec { position: absolute; left: 50%; bottom: 22px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; box-shadow: inset 0 0 0 3px #fff; display: grid; place-content: center; }
+  .rec i { width: 26px; height: 26px; border-radius: 6px; background: var(--rec); }
+  .txt { flex: 1 1 340px; min-width: 0; }
+</style>

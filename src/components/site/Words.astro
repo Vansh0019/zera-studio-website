@@ -1,0 +1,35 @@
+---
+// One spoken line as Zera's own timeline: its captions, the card on the number, the zoom on the point.
+const words = ["My", "first", "reel", "got", "48K", "views"];
+---
+<section class="words sec">
+  <div class="wrap sec-in">
+    <h2 class="d sec-h" data-split>Every edit lands on a word</h2>
+    <p class="sec-p" data-reveal>Say a number and it shows up as a card. Make a point and the camera moves in.</p>
+    <div class="tl" role="img" aria-label="The line My first reel got 48K views, with a caption on every word, a views card on 48K views and a zoom on reel" data-reveal>
+      {words.map((w, i) => <span class:list={["d", "tl-w", { on: w === "48K" }]} style={`grid-column: ${i + 1}`}>{w}</span>)}
+      {words.map((w, i) => <span class:list={["tl-c", { on: w === "48K" }]} style={`grid-column: ${i + 1}; grid-row: 2`}>{w}</span>)}
+      <span class="tl-c card" style="grid-column: 5 / 7; grid-row: 3">Views card</span>
+      <span class="tl-c zoom" style="grid-column: 3; grid-row: 4">Zoom</span>
+      <span class="tl-film" style="grid-column: 1 / 7; grid-row: 5"></span>
+      <i class="tl-head"></i>
+    </div>
+  </div>
+</section>
+
+<style>
+  .words { background: var(--ink-2); }
+  .tl { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px clamp(4px, 0.6vw, 8px); margin-top: clamp(36px, 5vw, 64px); }
+  .tl-w { font-size: clamp(20px, 4.6vw, 62px); line-height: 1; padding-bottom: 14px; }
+  .tl-w.on { color: var(--zera); }
+  .tl-c { min-height: 40px; display: flex; align-items: center; padding: 0 clamp(5px, 1vw, 14px); border-radius: 5px; background: #3a322a; color: var(--paper); font-size: clamp(12px, 1.2vw, 16px); font-weight: 600; white-space: nowrap; overflow: hidden; }
+  .tl-c.on { background: var(--zera); color: var(--on); }
+  .tl-c.card { background: var(--paper); color: var(--on); }
+  .tl-c.zoom { background: #c9bda9; color: var(--on); }
+  .tl-film { height: 54px; border-radius: 5px; background: #3a322a url(/media/site/strip.webp) 0 50% / auto 100% repeat-x; }
+  .tl-head { position: absolute; top: clamp(34px, 5.4vw, 76px); bottom: -8px; left: 0; width: 100%; pointer-events: none; animation: play 6s linear infinite; }
+  .tl-head::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--paper); }
+  @keyframes play { from { transform: none; } to { transform: translateX(100%); } }
+  .words { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .tl-head { display: none; } }
+</style>

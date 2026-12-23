@@ -75,33 +75,33 @@ const { bare = false } = Astro.props;
   .ed-feats.r li { flex-direction: row; }
 
   /* the editor, in the app's palette */
-  .ed-scr { display: grid; grid-template-rows: auto 1fr auto auto auto; background: #0e0e11; font-family: var(--body); color: var(--paper); }
+  .ed-scr { display: grid; grid-template-rows: auto 1fr auto auto auto; background: var(--ink); font-family: var(--body); color: var(--paper); }
   .ed-top { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 8px; padding: 11% 5% 3%; font-size: clamp(11px, 1.6svh, 14px); }
   .ed-back svg { width: 18px; height: 18px; fill: none; stroke: var(--paper); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .ed-export { padding: 6px 12px; border-radius: 999px; background: var(--zera); font-weight: 650; font-size: 0.9em; }
+  .ed-export { padding: 6px 12px; border-radius: 8px; background: var(--zera); color: var(--on); font-weight: 650; font-size: 0.9em; }
   .ed-prev { position: relative; display: grid; place-items: center; background: #050506; overflow: hidden; min-height: 0; }
   .ed-prev video { height: 100%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; }
   .ed-time { display: flex; justify-content: space-between; align-items: center; padding: 3% 5%; font: 600 clamp(10px, 1.35svh, 12px)/1 var(--mono); color: var(--muted); }
   .ed-time span:first-child { color: var(--paper); }
   .ed-play { width: 0; height: 0; border-left: 10px solid var(--paper); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
-  .ed-tl { position: relative; height: clamp(120px, 23svh, 210px); overflow: hidden; background: #121216; border-block: 1px solid #1d1d23; }
+  .ed-tl { position: relative; height: clamp(120px, 23svh, 210px); overflow: hidden; background: #14100d; border-block: 1px solid #2a231d; }
   .ed-tracks { position: absolute; top: 8%; bottom: 6%; left: 50%; width: 260%; display: grid; grid-template-rows: 1.5fr 1fr 1fr 1fr 1fr; gap: 5%; will-change: transform; }
   .trk { position: relative; }
   .trk.v { border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1.5px #fff inset; }
   .film { position: absolute; inset: 0; background-size: 100% 100%; filter: saturate(0.9); }
-  .key { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: #fff; transform: rotate(45deg); border-radius: 1.5px; box-shadow: 0 0 0 2px #121216; z-index: 2; }
+  .key { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: #fff; transform: rotate(45deg); border-radius: 1.5px; box-shadow: 0 0 0 2px #14100d; z-index: 2; }
   .clip { position: absolute; top: 0; bottom: 0; border-radius: 5px; display: flex; align-items: center; padding: 0 6px; font-size: clamp(8px, 1.05svh, 10px); font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; }
-  .clip.t { background: #1d74d9; }
-  .clip.f { background: #7a5af8; }
-  .clip.o { background: #0ea5a3; }
-  .trk.m { border-radius: 5px; background: #23232b; overflow: hidden; }
+  .clip.t { background: var(--zera); color: var(--on); }
+  .clip.f { background: #c9bda9; color: var(--on); }
+  .clip.o { background: #f3ede3; color: var(--on); }
+  .trk.m { border-radius: 5px; background: #2a231d; overflow: hidden; }
   .wave { position: absolute; inset: 12% 0; display: flex; align-items: center; gap: 1px; }
-  .wave i { flex: 1; background: #5f5f70; border-radius: 1px; }
+  .wave i { flex: 1; background: #8a7f72; border-radius: 1px; }
   .ed-head { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; z-index: 3; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
   .ed-head::before { content: ""; position: absolute; top: 0; left: -5px; width: 12px; height: 12px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }
   .ed-tools { display: flex; justify-content: space-around; padding: 3.5% 3% 8%; }
   .ed-tools span { display: grid; justify-items: center; gap: 5px; font-size: clamp(8px, 1.1svh, 10px); color: var(--muted); }
-  .ed-tools span i { width: 18px; height: 18px; border-radius: 6px; background: #26262e; }
+  .ed-tools span i { width: 18px; height: 18px; border-radius: 6px; background: #2a231d; }
   .ed-tools span.on { color: var(--paper); }
   .ed-tools span.on i { background: var(--zera); }
 

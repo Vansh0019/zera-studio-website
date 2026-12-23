@@ -1,8 +1,7 @@
 ---
-// 02 · Captions. A Zera-blue chapter (landonorris.com's lime moment) where ten of the app's 28 caption animations
+// 02 · Captions. An ivory section where ten of the app's 28 caption animations
 // run live, in type, over stills from the creators' clips. Names as in the app's Animate tab. Wide screens: a grid
-// of five by two; phones and tablets swipe a row. Only the cards on screen animate. (2026-11-15: the blue is the section's own now, not a page
-// colour change, and the row is no longer pinned to the scroll.)
+// of five by two; phones and tablets swipe a row. Only the cards on screen animate.
 import { captionStyles } from "./content";
 const M = "/media/site";
 interface Props {
@@ -36,7 +35,6 @@ const words = LINE.split(" ");
             ))}
           </div>
           <footer><span class="label">Animate</span><b class="d-x">{c.name}</b></footer>
-          <span class="cap-i num">{String(n + 1).padStart(2, "0")}</span>
         </article>
       ))}
       <article class="cap more">
@@ -59,24 +57,24 @@ const words = LINE.split(" ");
 </section>
 
 <style>
-  .caps { --fg: var(--ink); background: var(--zera); color: var(--ink); padding-bottom: clamp(100px, 12vw, 200px); }
+  .caps { --fg: var(--ink); background: var(--ivory); color: var(--ink); padding-block: clamp(40px, 5vw, 80px); margin-top: clamp(60px, 7vw, 110px); }
   .caps :global(.chap-idx b), .caps :global(.chap-title .b) { color: inherit; }
-  .caps .label, .caps .lead { color: rgba(14, 14, 17, 0.72); }
-  .caps .chap-idx i { background: rgba(14, 14, 17, 0.3); }
-  .caps .facts li { box-shadow: inset 0 0 0 1px rgba(14, 14, 17, 0.28); color: rgba(14, 14, 17, 0.72); }
+  .caps .label, .caps .lead { color: rgba(11, 9, 8, 0.72); }
+  .caps .chap-idx i { background: rgba(11, 9, 8, 0.3); }
+  .caps .facts li { box-shadow: inset 0 0 0 1px rgba(11, 9, 8, 0.28); color: rgba(11, 9, 8, 0.72); }
   .caps .facts li b { color: var(--ink); }
   .caps .hand { color: var(--ink); }
 
-  .hall { position: relative; margin-top: clamp(50px, 6vw, 90px); overflow: hidden; padding-block: 3vh; }
+  .hall { position: relative; max-width: 1200px; margin: 0 auto; overflow: hidden; padding-block: 3vh; }
   .hall-track { position: relative; display: flex; gap: clamp(12px, 1.4vw, 22px); width: max-content; padding-inline: var(--gutter); }
-  .cap { position: relative; flex: none; width: min(26vw, 47vh, 400px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: var(--ink); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6); color: var(--paper); transform: translateZ(0); }
+  .cap { position: relative; flex: none; width: min(26vw, 47vh, 400px); aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: var(--ink); box-shadow: none; color: var(--paper); transform: translateZ(0); }
   .cap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,17,0.15) 0%, rgba(14,14,17,0) 40%, rgba(14,14,17,0.55) 72%, rgba(14,14,17,0.92) 100%); }
+  .cap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 9, 8,0.15) 0%, rgba(11, 9, 8,0) 40%, rgba(11, 9, 8,0.55) 72%, rgba(11, 9, 8,0.92) 100%); }
   .cap > * { position: relative; z-index: 2; }
   .cap > img { position: absolute; z-index: 0; }
-  .cap-i { position: absolute; top: 14px; left: 16px; font: 600 11px/1 var(--mono); color: rgba(244,244,246,0.75); }
+  .cap-i { position: absolute; top: 14px; left: 16px; font: 600 11px/1 var(--mono); color: rgba(243, 237, 227,0.75); }
   .cap footer { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: baseline; }
-  .cap footer .label { color: rgba(244,244,246,0.6); }
+  .cap footer .label { color: rgba(243, 237, 227,0.6); }
   .cap footer b { font-size: 22px; }
 
   /* the line, in the app's caption look: heavy, white, the spoken word on a blue pill */
@@ -86,7 +84,7 @@ const words = LINE.split(" ");
 
   .st-pop .w { animation: pop 2.4s var(--out) infinite both; animation-delay: calc(var(--w) * 0.22s); }
   .st-pop .w { background: transparent; }
-  @keyframes pop { 0% { transform: scale(0); background: var(--zera); } 12% { transform: scale(1.16); background: var(--zera); } 22% { transform: scale(1); background: var(--zera); } 34%, 82% { transform: scale(1); background: transparent; } 100% { transform: scale(0); } }
+  @keyframes pop { 0% { transform: scale(0); background: var(--zera); color: var(--on); } 12% { transform: scale(1.16); background: var(--zera); color: var(--on); } 22% { transform: scale(1); background: var(--zera); color: var(--on); } 34%, 82% { transform: scale(1); background: transparent; } 100% { transform: scale(0); } }
   .st-wave .c { animation: wave 1.6s ease-in-out infinite; animation-delay: calc(var(--c) * 0.055s); }
   @keyframes wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.4em); } }
   .st-type .c { animation: type 3s steps(1) infinite both; animation-delay: calc(var(--c) * 0.075s); }
@@ -96,7 +94,7 @@ const words = LINE.split(" ");
   .st-drop .c { animation: drop 2.6s cubic-bezier(0.3, 1.6, 0.5, 1) infinite both; animation-delay: calc(var(--c) * 0.045s); }
   @keyframes drop { 0% { transform: translateY(-1.6em); opacity: 0; } 18%, 80% { transform: none; opacity: 1; } 100% { transform: translateY(0.5em); opacity: 0; } }
   .st-glow .cap-line { animation: glow 1.9s ease-in-out infinite; }
-  @keyframes glow { 0%, 100% { text-shadow: 0 0 6px rgba(76,154,255,0.35); } 50% { text-shadow: 0 0 18px rgba(76,154,255,1), 0 0 42px rgba(29,116,217,0.95); } }
+  @keyframes glow { 0%, 100% { text-shadow: 0 0 6px rgba(255, 181, 71,0.35); } 50% { text-shadow: 0 0 18px rgba(255, 181, 71,1), 0 0 42px rgba(255, 181, 71,0.95); } }
   .st-slide .cap-line { animation: slide 2.6s var(--out) infinite; }
   @keyframes slide { 0% { transform: translateX(-70%); opacity: 0; filter: blur(10px); } 26%, 80% { transform: none; opacity: 1; filter: none; } 100% { transform: translateX(45%); opacity: 0; filter: blur(6px); } }
   .st-bounce .w { animation: bounce 1.3s ease-in-out infinite; animation-delay: calc(var(--w) * 0.16s); }

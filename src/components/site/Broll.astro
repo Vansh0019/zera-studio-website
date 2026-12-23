@@ -12,7 +12,7 @@ const words: [string, number][] = [
 ];
 const plan = [
   { from: 4, to: 40, label: "Sticker", c: "#ff9f0a" },
-  { from: 44, to: 120, label: "Title", c: "#1d74d9" },
+  { from: 44, to: 120, label: "Title", c: "#ffb547" },
   { from: 126, to: 206, label: "Checklist", c: "#7a5af8" },
   { from: 208, to: 290, label: "Chart", c: "#0ea5a3" },
 ];
@@ -127,7 +127,7 @@ const { bare = false } = Astro.props;
 
   .ov-up { bottom: 12%; display: grid; gap: 10px; }
   .up-card { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 12px; border-radius: 16px; background: rgba(23, 23, 28, 0.92); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
-  .up-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-content: center; background: var(--zera); }
+  .up-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-content: center; background: var(--zera); color: var(--on); }
   .up-ic svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .up-card b { display: block; font-size: 13px; }
   .up-card small { font-size: 11px; color: var(--muted); }
@@ -135,13 +135,13 @@ const { bare = false } = Astro.props;
   .up-bar { position: relative; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.12); overflow: hidden; }
   .up-bar i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--zera-hi); }
 
-  .ov-tx { bottom: 9%; padding: 14px; border-radius: 16px; background: rgba(14, 14, 17, 0.9); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+  .ov-tx { bottom: 9%; padding: 14px; border-radius: 16px; background: rgba(11, 9, 8, 0.9); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
   .ov-tx p { margin-top: 8px; font-size: 15px; font-weight: 650; line-height: 1.35; letter-spacing: -0.01em; }
-  .ov-tx p span { color: rgba(244, 244, 246, 0.28); transition: color 0.2s; }
+  .ov-tx p span { color: rgba(243, 237, 227, 0.28); transition: color 0.2s; }
   .ov-tx p span.lit { color: var(--paper); }
   .ov-tx p span.now { color: var(--zera-hi); }
 
-  .ov-plan { bottom: 9%; padding: 14px 14px 12px; border-radius: 16px; background: rgba(14, 14, 17, 0.9); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+  .ov-plan { bottom: 9%; padding: 14px 14px 12px; border-radius: 16px; background: rgba(11, 9, 8, 0.9); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
   .plan { position: relative; height: 44px; margin-top: 10px; border-radius: 8px; background: rgba(255,255,255,0.05); }
   .seg { position: absolute; top: 5px; bottom: 5px; border-radius: 6px; background: var(--c); display: grid; place-content: center; overflow: hidden; transform-origin: left; transform: scaleX(0); transition: transform 0.7s var(--out); }
   .s2 .seg { transform: none; }

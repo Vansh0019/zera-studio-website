@@ -85,7 +85,7 @@ export const reelCount = (credits: number) => (reelsFor(credits) === 1 ? "one re
 /**
  * AI images (the B-roll chat's "Image") and AI backgrounds (Change background) cost the same flat 6 credits each
  * (`prices.image` / `prices.background` on the server, his decision 2026-10-29). Plans say what their credits buy in
- * pictures, the same as the app's store (2026-10-30): Basic's 300 credits, "up to 50 AI images or backgrounds".
+ * pictures, the same as the app's store (2026-10-30): Starter's 200 credits, "up to 33 AI images or backgrounds".
  */
 export const picture = { credits: 6 } as const;
 export const picturesFor = (credits: number) => Math.floor(credits / picture.credits);
@@ -100,10 +100,12 @@ export const pricing = {
     { feature: "AI image or AI background", amount: String(picture.credits), unit: "credits each" },
     { feature: "Manual editor, effects, export", amount: "0", unit: "free, forever" }
   ],
-  basic: { name: "Basic", price: "₹349", credits: 300 },
+  // The plans of 2026-12-22 (Starter, Pro, Studio; `.ai/PRICING.md` §0c). NOT on sale before the new app is out and they
+  // are opened in Play, so this page goes live only after that.
+  basic: { name: "Starter", price: "₹499", credits: 200 },
   pro: [
-    { name: "Pro", price: "₹1,249", credits: 1000 },
-    { name: "Pro", price: "₹2,499", credits: 2000 }
+    { name: "Pro", price: "₹1,249", credits: 750 },
+    { name: "Studio", price: "₹2,499", credits: 2000 }
   ]
 } as const;
 

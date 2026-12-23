@@ -1,181 +1,66 @@
 ---
-// The hero. Two words, huge, behind a phone-sized frame. On desktop a creator talks in the frame (the raw clip) and
-// wherever the pointer brushes, Zera's edit of the same moment shows through (WebGL, `scripts/site/reveal.ts`).
-// Phones (2026-11-15) get the edit alone: one 720p video, no WebGL, nothing tied to the scroll.
-import { playUrl } from "@/config/site";
+// The first screen (2026-12-22): what Zera does in four words, and the same clip before and after under one handle. The
+// handle is a range input, so it works by touch, mouse and keyboard; both clips run on the same frame.
+import { playUrl, pricing, reelCount } from "@/config/site";
 const M = "/media/site";
-const chars = (w: string, from = 0) => [...w].map((c, i) => `<span class="c" style="--i:${from + i}">${c}</span>`).join("");
 ---
-<section class="hero" id="top" aria-label="Zera Studio">
-  <div class="hero-pin" id="heroPin">
-    <!-- the page's H1 stays for search engines and screen readers; on screen the hero starts with the two words -->
-    <h1 class="sr">AI video editor for Android</h1>
+<section class="hero wrap sec-in" id="top">
+  <div class="hero-copy">
+    <h1 class="d">You talk.<br />Zera edits.<span class="sr"> AI video editor for Android.</span></h1>
+    <p class="sec-p hero-p">Pick a video of you talking. Zera puts graphics, zooms and captions on the words that matter, then hands you the full timeline.</p>
+    <a class="btn" href={playUrl("hero")}><span class="roll"><span>Get it on Google Play</span><span aria-hidden="true">Get it on Google Play</span></span></a>
+    <p class="hero-note">Free editor and export. {pricing.welcomeCredits} credits on a new phone, enough for {reelCount(pricing.welcomeCredits)}.</p>
+  </div>
 
-    <p class="sr">Just talk. Zera edits.</p>
-    <div class="hero-words d" aria-hidden="true">
-      <span class="hw hw-1" aria-hidden="true"><span class="m" set:html={chars("Just")} /></span>
-      <span class="hw hw-2" aria-hidden="true"><span class="m" set:html={chars("talk.", 4)} /></span>
-    </div>
-
-    <div class="stage" id="stage">
-      <!-- the raw clip is desktop only: with no matching source a phone never downloads it -->
-      <video class="v-raw" id="heroRaw" muted playsinline loop autoplay preload="metadata" data-auto>
-        <source src={`${M}/hero_raw.mp4`} type="video/mp4" media="(min-width: 900px)" />
-      </video>
-      <video class="v-edit" id="heroEdit" muted playsinline loop autoplay preload="metadata" poster={`${M}/hero_edit.webp`} data-auto>
-        <source src={`${M}/hero_edit_m.mp4`} type="video/mp4" media="(max-width: 899px)" />
-        <source src={`${M}/hero_edit.mp4`} type="video/mp4" />
-      </video>
-      <canvas class="gl" id="heroGl" aria-hidden="true"></canvas>
-      <div class="stage-ui" aria-hidden="true">
-        <span class="chip"><i></i><b id="stageMode">Zera edit</b></span>
-        <span class="chip num" id="heroTc">00:00:00</span>
-      </div>
-      <p class="sr">A creator talks to the camera. Zera's edit of the same clip adds an upload card, an AI B-roll card, a captions title, word-by-word captions and a followers chart.</p>
-    </div>
-
-    <div class="hero-foot">
-      <p class="lead hero-lead">Made for creators who talk to the camera. Zera adds B-roll, motion graphics, zooms and captions on your words, then hands you a real timeline.</p>
-      <div class="hero-cta">
-        <a class="btn" href={playUrl("hero")} data-magnetic>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l.1.1L13.8 12.2v-.3L3.7 1.7l-.1.1Zm13.6 13.8-3.4-3.4v-.3l3.4-3.4.1.1 4 2.3c1.1.6 1.1 1.7 0 2.4l-4 2.3h-.1Zm-.1.1L13.6 12 3.6 22.2c.4.4 1 .4 1.7.1l11.8-6.6M17.1 8.3 5.3 1.6C4.6 1.2 4 1.3 3.6 1.7L13.6 12l3.5-3.7Z"/></svg>
-          <span class="roll"><span>Get it on Google Play</span><span aria-hidden="true">Get it on Google Play</span></span>
-        </a>
-        <a class="btn line" href="#broll"><span class="roll"><span>See how it works</span><span aria-hidden="true">See how it works</span></span></a>
-      </div>
-    </div>
-
-    <div class="hero-hint" aria-hidden="true">
-      <span class="hand">brush the video,<br />that's Zera's edit</span>
-      <svg class="hint-arrow" viewBox="0 0 120 80"><path d="M110 8 C 90 40, 60 58, 14 62 M28 50 L 12 62 L 30 72" /></svg>
-    </div>
+  <div class="cmp" id="cmp">
+    <video id="cmpEdit" muted playsinline loop autoplay preload="metadata" poster={`${M}/talk_edit.webp`} aria-label="The same video after AI Edit, with graphics and captions">
+      <source src={`${M}/talk_edit.mp4`} type="video/mp4" />
+    </video>
+    <video id="cmpRaw" class="cmp-raw" muted playsinline loop autoplay preload="metadata" poster={`${M}/talk_raw.webp`} aria-label="A creator's plain talking video">
+      <source src={`${M}/talk_raw.mp4`} type="video/mp4" />
+    </video>
+    <span class="cmp-line" aria-hidden="true"></span>
+    <span class="cmp-grip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg></span>
+    <span class="cmp-l">Your video</span><span class="cmp-r">AI Edit</span>
+    <input id="cmpX" type="range" min="0" max="100" value="30" aria-label="Drag to compare your video with the AI Edit" />
   </div>
 </section>
 
 <style>
-  .hero { position: relative; }
-  .hero-pin { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
-
-  .hero-words { position: absolute; inset: 0; pointer-events: none; font-size: clamp(110px, 18.5vw, 420px); color: var(--paper); }
-  .hw { position: absolute; top: 50%; margin-top: -0.5em; display: block; white-space: nowrap; }
-  .hw .m { display: block; overflow: hidden; padding: 0.04em 0.02em 0.02em; }
-  .hw :global(.c) { display: inline-block; }
-  .hw-1 { left: var(--gutter); }
-  .hw-2 { right: var(--gutter); text-align: right; }
-
-  /* the entrance, once, in CSS (it never waits for a script): the two words rise out of their masks. Everything
-     else is there from the first paint. */
-  @media (prefers-reduced-motion: no-preference) {
-    .hw :global(.c) { animation: hw-rise 1s var(--out) both; animation-delay: calc(var(--i, 0) * 30ms); }
-    .hero-hint { animation: hint-in 0.8s var(--out) both 0.8s; }
-  }
-  @keyframes hw-rise { from { transform: translateY(110%); } }
-  @keyframes hint-in { from { opacity: 0; transform: translateX(16px); } }
-
-  .stage {
-    --sh: min(78svh, 860px);
-    position: absolute; left: 50%; top: 50%; z-index: 2; height: var(--sh); width: calc(var(--sh) * 9 / 16); margin: calc(var(--sh) / -2) 0 0 calc(var(--sh) * -9 / 32);
-    border-radius: 26px; overflow: hidden; background: var(--ink-2); touch-action: pan-y;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 60px 120px -40px rgba(0, 0, 0, 0.9), 0 0 120px -20px rgba(29, 116, 217, 0.28);
-    --x: 50%; --y: 45%; --r: 0px;
-  }
-  .stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .stage canvas { opacity: 0; transition: opacity 0.5s; }
-  .stage.gl-on canvas { opacity: 1; }
-  /* no WebGL: the edit shows through a soft circle that follows the pointer */
-  .stage.no-gl .v-edit { opacity: 1; -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 30px), transparent var(--r)); mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 30px), transparent var(--r)); }
-  .stage-ui { position: absolute; z-index: 3; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; pointer-events: none; }
-  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 999px; background: rgba(14, 14, 17, 0.72); font: 600 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--paper); }
-  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--rec); animation: rec 1.4s steps(2) infinite; }
-  .chip b { font-weight: 600; }
-  @keyframes rec { 50% { opacity: 0.25; } }
-
-  .hero-foot { position: absolute; z-index: 3; left: var(--gutter); bottom: clamp(24px, 4vh, 44px); display: grid; gap: 22px; max-width: min(400px, 30vw); }
-  .hero-lead { font-size: clamp(16px, 1.15vw, 19px); color: var(--muted); }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
-  .hero-hint { position: absolute; z-index: 3; right: calc(50% - min(78svh, 860px) * 9 / 32 - 210px); top: 62%; width: 190px; display: grid; gap: 6px; }
-  .hero-hint .hand { font-size: 25px; }
-  .hint-arrow { width: 110px; overflow: visible; }
-  .hint-arrow path { fill: none; stroke: var(--zera-hi); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* desktop: the raw clip (its still behind it until the first frame) under the brush */
-  @media (min-width: 900px) {
-    .stage { background: var(--ink-2) url(/media/site/hero_raw.webp) center / cover no-repeat; }
-    .stage .v-edit { opacity: 0; }
-  }
-  @media (max-width: 899px) { .stage .v-raw { display: none; } }
-  @media (max-width: 1199px) { .hero-hint { display: none; } }
-  @media (max-width: 899px) {
-    .hero-pin { height: auto; min-height: 0; padding: calc(var(--nav-h) + 24px) var(--gutter) 40px; display: grid; gap: 18px; }
-    .hero-words { position: relative; inset: auto; height: 1.62em; font-size: 31vw; margin-inline: calc(var(--gutter) * -1); }
-    .hw { top: 0; margin-top: 0; }
-    .hw-2 { top: 0.8em; }
-    .stage { --sh: min(72svh, 160vw); position: relative; left: auto; top: auto; margin: 0 auto; }
-    .hero-foot { position: relative; left: auto; bottom: auto; max-width: none; }
-    .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
-  }
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 5vw, 72px); padding-top: calc(var(--nav-h) + clamp(12px, 2vw, 28px)); padding-bottom: clamp(72px, 9vw, 130px); }
+  .hero-copy { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(20px, 2.4vw, 32px); }
+  h1 { font-size: clamp(76px, 12.2vw, 164px); line-height: 0.84; letter-spacing: -0.02em; }
+  .hero-p { margin: 0; color: #d8cfc2; }
+  .hero-note { font-size: 16px; color: var(--muted); }
+  .cmp { --x: 30%; flex: 0 1 400px; min-width: 280px; margin: 0 auto; position: relative; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: var(--ink-2); }
+  .cmp video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cmp-raw { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .cmp-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1px; background: var(--zera); }
+  .cmp-grip { position: absolute; left: var(--x); bottom: 74px; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: var(--zera); color: var(--on); display: grid; place-content: center; }
+  .cmp-grip svg { width: 26px; height: 26px; }
+  .cmp-l, .cmp-r { position: absolute; bottom: 16px; font-size: 16px; font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+  .cmp-l { left: 14px; }
+  .cmp-r { right: 14px; }
+  .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .cmp:focus-within .cmp-grip { outline: 3px solid var(--paper); outline-offset: 2px; }
 </style>
 
 <script>
-  import { reduce, whileVisible } from "@/scripts/site/core";
-  import { createReveal, type Reveal } from "@/scripts/site/reveal";
-
-  const stage = document.getElementById("stage")!;
-  const raw = document.getElementById("heroRaw") as HTMLVideoElement, edit = document.getElementById("heroEdit") as HTMLVideoElement;
-  const canvas = document.getElementById("heroGl") as HTMLCanvasElement;
-  const tc = document.getElementById("heroTc")!, mode = document.getElementById("stageMode")!;
-  const wide = matchMedia("(min-width: 900px)");
-
-  // The clock on the frame follows whichever clip is showing.
-  const fmt = (t: number) => `00:${String(Math.floor(t)).padStart(2, "0")}:${String(Math.floor((t % 1) * 30)).padStart(2, "0")}`;
-  whileVisible(stage, () => {
-    const t = fmt((reveal ? raw : edit).currentTime);
-    if (tc.textContent !== t) tc.textContent = t;
-  });
-
-  // Desktop only: the two clips stay on the same frame, so the brush shows the edit of *this* moment.
-  const sync = () => {
-    if (!reveal) return;
-    if (Math.abs(edit.currentTime - raw.currentTime) > 0.1) edit.currentTime = raw.currentTime;
-    if (!raw.paused && edit.paused) edit.play().catch(() => {});
+  import { reduce } from "@/scripts/site/core";
+  const box = document.getElementById("cmp")!, x = document.getElementById("cmpX") as HTMLInputElement;
+  const raw = document.getElementById("cmpRaw") as HTMLVideoElement, edit = document.getElementById("cmpEdit") as HTMLVideoElement;
+  const set = () => box.style.setProperty("--x", `${x.value}%`);
+  x.addEventListener("input", set);
+  set();
+  // The plain clip follows the edit, so the handle always parts the same moment. Both rest off screen.
+  let seen = true;
+  const run = () => {
+    for (const v of [edit, raw]) (seen && !reduce ? v.play().catch(() => {}) : v.pause());
   };
-  raw.addEventListener("seeked", sync);
-  raw.addEventListener("play", sync);
-  setInterval(sync, 900);
-
-  // WebGL on desktop, started once the page is idle; a CSS mask where WebGL is missing. Phones keep the edit alone.
-  let reveal: Reveal | null = null;
-  const startGl = () => {
-    if (reveal) return;
-    reveal = createReveal(canvas, raw, edit, { idle: true });
-    if (!reveal) return fallback();
-    stage.classList.add("gl-on");
-    mode.textContent = "Raw clip";
-    canvas.addEventListener("reveal:lost", () => { stage.classList.remove("gl-on"); reveal = null; fallback(); });
-    new IntersectionObserver(([e]) => reveal?.setActive(e.isIntersecting)).observe(stage);
-  };
-  function fallback() {
-    stage.classList.add("no-gl");
-    mode.textContent = "Zera edit";
-    if (reduce) stage.style.setProperty("--r", "200%");
-    else {
-      const r = () => Math.min(stage.clientWidth, stage.clientHeight) * 0.32;
-      stage.style.setProperty("--r", `${r()}px`);
-      stage.addEventListener("pointermove", (e) => {
-        const b = stage.getBoundingClientRect();
-        stage.style.setProperty("--x", `${((e.clientX - b.left) / b.width) * 100}%`);
-        stage.style.setProperty("--y", `${((e.clientY - b.top) / b.height) * 100}%`);
-      });
-    }
-  }
-  const startDesktop = () => {
-    if (reduce) return fallback();
-    "requestIdleCallback" in window ? requestIdleCallback(startGl, { timeout: 800 }) : setTimeout(startGl, 300);
-  };
-  if (wide.matches) startDesktop();
-  // a window widened past the phone layout: fetch the raw clip (its source was skipped) and start the brush
-  wide.addEventListener("change", (e) => {
-    if (e.matches && !reveal && !stage.classList.contains("no-gl")) { raw.load(); raw.play().catch(() => {}); startDesktop(); }
-    reveal?.resize();
-  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(box);
+  const sync = () => { if (seen && edit.readyState > 1 && Math.abs(raw.currentTime - edit.currentTime) > 0.09 && edit.currentTime < raw.duration - 0.2) raw.currentTime = edit.currentTime; };
+  edit.addEventListener("seeked", sync);
+  setInterval(sync, 700);
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && run());
+  addEventListener("touchstart", run, { once: true, passive: true });
 </script>

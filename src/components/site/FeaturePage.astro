@@ -78,7 +78,7 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
       <h2 class="d fp-h2" data-split>Three steps.</h2>
       <ol class="fp-steps">
         {f.steps.map((s, i) => (
-          <li data-reveal data-delay={String(i * 0.08)}><span class="d fp-n">{String(i + 1).padStart(2, "0")}</span><h3 class="d-x">{s.t}</h3><p>{s.d}</p></li>
+          <li data-reveal data-delay={String(i * 0.08)}><span class="d fp-n">{i + 1}</span><h3 class="d-x">{s.t}</h3><p>{s.d}</p></li>
         ))}
       </ol>
     </section>
@@ -110,7 +110,7 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
       </div>
     </section>
 
-    <Faq items={f.faqs} idx="06" />
+    <Faq items={f.faqs} />
 
     <section class="wrap fp-sec fp-more">
       <p class="chap-idx"><b>07</b><i></i><span class="label">More from Zera</span></p>
@@ -142,18 +142,18 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
   .fp-media.pair figure:last-child { margin-top: 48px; }
   .fp-media.still .phone, .fp-media.one .phone { width: min(100%, 340px); }
   .fp-media video { position: absolute; inset: 0; }
-  .fp-app { display: flex; flex-direction: column; background: #0e0e11; }
+  .fp-app { display: flex; flex-direction: column; background: var(--ink); }
   .fp-sb { flex: none; height: 6.2%; display: flex; align-items: center; justify-content: space-between; padding: 0 9% 0 10%; font-size: 12px; color: var(--paper); }
   .fp-sb b { font-weight: 650; }
-  .fp-sb i { width: 2.2em; height: 0.95em; border-radius: 3px; box-shadow: inset 0 0 0 1.2px rgba(244,244,246,0.8); }
+  .fp-sb i { width: 2.2em; height: 0.95em; border-radius: 3px; box-shadow: inset 0 0 0 1.2px rgba(243, 237, 227,0.8); }
   .fp-app img { flex: 1; min-height: 0; height: auto; object-fit: cover; object-position: center bottom; }
   .fp-cap { position: absolute; z-index: 3; left: 8%; right: 8%; bottom: 22%; text-align: center; font: 850 clamp(18px, 1.8vw, 26px)/1.1 var(--body); text-transform: uppercase; letter-spacing: -0.02em; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
   .fp-cap span { display: inline-block; margin: 0 0.12em; padding: 0.04em 0.16em; border-radius: 0.2em; animation: fpPop 3.2s var(--out) infinite both; animation-delay: calc(var(--i) * 0.3s); }
-  @keyframes fpPop { 0% { transform: scale(0); background: var(--zera); } 8% { transform: scale(1.15); background: var(--zera); } 16% { transform: scale(1); background: var(--zera); } 26%, 86% { transform: scale(1); background: transparent; } 100% { transform: scale(0); } }
+  @keyframes fpPop { 0% { transform: scale(0); background: var(--zera); color: var(--on); text-shadow: none; } 8% { transform: scale(1.15); background: var(--zera); color: var(--on); text-shadow: none; } 16% { transform: scale(1); background: var(--zera); color: var(--on); text-shadow: none; } 26%, 86% { transform: scale(1); background: transparent; color: #fff; } 100% { transform: scale(0); } }
 
   .fp-sec { padding-top: clamp(90px, 11vw, 170px); }
   .fp-h2 { font-size: clamp(56px, 8vw, 150px); margin-top: 16px; }
-  .fp-steps { list-style: none; display: grid; gap: 1px; margin-top: clamp(30px, 4vw, 60px); background: var(--line); border-radius: 22px; overflow: hidden; }
+  .fp-steps { list-style: none; display: grid; gap: 1px; margin-top: clamp(30px, 4vw, 60px); background: var(--line); border-radius: 10px; overflow: hidden; }
   .fp-steps li { display: grid; align-content: start; gap: 12px; padding: clamp(22px, 2.6vw, 36px); background: var(--ink-2); }
   @media (min-width: 1000px) { .fp-steps li { min-height: 260px; } }
   .fp-n { font-size: clamp(56px, 6vw, 96px); color: var(--zera-hi); }
@@ -165,14 +165,14 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
   .fp-list li { position: relative; padding: 18px 0 18px 30px; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; }
   .fp-list li::before { content: ""; position: absolute; left: 4px; top: 27px; width: 9px; height: 9px; border-radius: 2px; background: var(--zera-hi); transform: rotate(45deg); }
 
-  .fp-limits { display: grid; gap: 1px; margin-top: clamp(30px, 4vw, 50px); background: var(--line); border-radius: 20px; overflow: hidden; }
+  .fp-limits { display: grid; gap: 1px; margin-top: clamp(30px, 4vw, 50px); background: var(--line); border-radius: 10px; overflow: hidden; }
   .fp-limits div { display: grid; grid-template-columns: minmax(130px, 0.6fr) 1fr; gap: 16px; padding: 20px 22px; background: var(--ink-2); }
   .fp-limits dt { color: var(--muted); }
   .fp-limits dd { font-weight: 600; }
   .fp-example { margin-top: 22px; max-width: 70ch; font-size: clamp(17px, 1.3vw, 20px); color: var(--paper); }
   .fp-example .hand { font-size: 1.4em; margin-right: 6px; }
 
-  .fp-who { display: grid; gap: 1px; margin-top: 26px; background: var(--line); border-radius: 22px; overflow: hidden; }
+  .fp-who { display: grid; gap: 1px; margin-top: 26px; background: var(--line); border-radius: 10px; overflow: hidden; }
   .fp-who div { padding: 26px; background: var(--ink-2); display: grid; gap: 10px; align-content: start; }
   .fp-who h3 { font-size: clamp(20px, 1.6vw, 26px); }
   .fp-who p { color: var(--muted); }
