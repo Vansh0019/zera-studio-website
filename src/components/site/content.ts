@@ -73,7 +73,7 @@ export const captionStyles = [
 
 /** Named, priced and counted as in the app's store. */
 export const plans = [
-  { name: "Free", price: "₹0", per: "", reels: "One reel, once.", more: "Full editor and export, with ads." },
+  { name: "Free", price: "₹0", per: "", reels: `About ${reelsFor(pricing.welcomeCredits)} reels, once.`, more: "Full editor and export, with ads." },
   ...[pricing.basic, ...pricing.pro].map((p) => ({
     name: p.name, price: p.price, per: "a month", reels: `About ${reelsFor(p.credits)} reels a month.`, more: `${p.credits.toLocaleString("en-IN")} credits. No ads.`,
   })),
