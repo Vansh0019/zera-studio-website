@@ -1,0 +1,12 @@
+---
+// Footage: Pexels 37293042 by Ali Jafar; the room is one the app's AI background made from a frame of it.
+import FeaturePage from "@/components/site/FeaturePage.astro";
+---
+<FeaturePage
+  slug="change-video-background"
+  demo={{
+    kind: "pair",
+    a: { poster: "/media/site/bg_before.webp", src: "/media/site/bg_before.mp4", label: "Original (Pexels clip)" },
+    b: { poster: "/media/site/bg_after.webp", src: "/media/site/bg_after.mp4", label: "Same room, redone by AI" },
+  }}
+/>

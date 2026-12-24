@@ -40,6 +40,8 @@ sleep 5
 fail=0
 for p in / /about/ /talking-head-video-editor/ /ai-motion-graphics/ /free-video-editor-no-watermark/ /video-editor/ \
          /auto-b-roll/ /auto-captions/ /hinglish-captions/ /capcut-alternative-india/ \
+         /teleprompter-app/ /ai-script-ideas/ /relight-video/ /change-video-background/ /remove-background-noise/ \
+         /teleprompter/ /hindi-to-hinglish-converter/ \
          /privacy-policy/ /terms/ /ai-use/ /account-deletion/ /app-ads.txt /robots.txt /llms.txt /sitemap-index.xml; do
   code="$(curl -s -o /dev/null -w '%{http_code}' "${SITE}${p}")"
   printf '    %s %s\n' "${code}" "${p}"

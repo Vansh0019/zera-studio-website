@@ -1,0 +1,19 @@
+---
+// The picture for /remove-background-noise/: a drawing of a sound track before and after, not a measurement.
+const bars = Array.from({ length: 44 }, (_, i) => {
+  const word = Math.max(0, Math.sin(i * 0.62) * Math.sin(i * 0.17 + 0.6));
+  return { v: 6 + word * 88, n: 30 + ((i * 37) % 17) };
+});
+---
+<figure class="vt" role="img" aria-label="Drawing of a sound track: with noise between the words, and the same track with only the voice left">
+  <div><p>Before</p><span class="row">{bars.map((b) => <i style={`height:${Math.max(b.v, b.n)}%`} class={b.v < b.n ? "n" : ""}></i>)}</span></div>
+  <div><p>After</p><span class="row">{bars.map((b) => <i style={`height:${b.v}%`}></i>)}</span></div>
+</figure>
+<style>
+  .vt { width: min(100%, 520px); display: grid; gap: 12px; }
+  .vt div { padding: 22px; border-radius: 10px; background: var(--ink-2); }
+  .vt p { font-weight: 650; }
+  .row { display: flex; align-items: center; gap: 3px; height: 130px; margin-top: 12px; }
+  i { flex: 1; border-radius: 2px; background: var(--zera); }
+  .n { background: var(--line-2); }
+</style>

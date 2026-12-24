@@ -32,6 +32,7 @@ const faqs = [
   { q: "Does it record video?", a: "Yes. Turn on \"Record with camera\" and it records your front camera (or webcam) and microphone while the script scrolls. When you stop, you can watch the take and download it." },
   { q: "Is my video uploaded?", a: "No. The recording is made and kept on your device, and your script is saved only in this browser so it is there next time. Nothing is sent to us." },
   { q: "Does it work on a phone?", a: "Yes, on Android in Chrome and on iPhone in Safari. Hold the phone upright: the script scrolls at the top of the screen, close to the front camera, so your eyes stay near the lens." },
+  { q: "Can it follow my voice?", a: "Not this page: it scrolls at the speed you set. The camera in the Zera Studio app for Android has a teleprompter that follows the words you say and waits when you stop. It is free too." },
   { q: "What format is the video?", a: "MP4 in browsers that can record it (recent Chrome, Edge and Safari), otherwise WebM. Both play on phones and open in video editors, including Zera Studio." },
   { q: "How fast should the script scroll?", a: "Start at 4 and adjust while you read with the minus and plus buttons (or the arrow keys on a computer). Most people speak to camera at about 130 to 160 words a minute." },
   { q: "What is mirror mode for?", a: "For a glass teleprompter rig, where the screen is reflected: it flips the text so it reads the right way round in the glass. You don't need it when you read straight off the screen." },
@@ -101,7 +102,7 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
         </div>
         <div class="tp-app-cta">
           <a class="btn" href={playUrl("teleprompter")} data-magnetic><Fragment set:html={playIcon} /><span class="roll"><span>Get Zera on Google Play</span><span aria-hidden="true">Get Zera on Google Play</span></span></a>
-          <span class="tp-dim">Android · {pricing.welcomeCredits} free credits on day one · <a href="/talking-head-video-editor/">How it edits talking videos</a></span>
+          <span class="tp-dim">Android · {pricing.welcomeCredits} free credits on day one · <a href="/teleprompter-app/">The app's teleprompter follows your voice</a></span>
         </div>
       </div>
     </section>
@@ -118,7 +119,7 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
       </ul>
     </section>
 
-    <Faq items={faqs} idx="02" />
+    <Faq items={faqs} />
 
     <section class="wrap tp-sec tp-end">
       <p class="tp-updated">Updated <time datetime={UPDATED}>{UPDATED_TEXT}</time> · Made by ZERA AI, the makers of <a href="/">Zera Studio</a>. Something not working on your phone? Write to <a href={`mailto:${siteConfig.feedbackEmail}`}>{siteConfig.feedbackEmail}</a> with your phone and browser.</p>
@@ -428,7 +429,7 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
 
   .tp-tool { margin-top: clamp(28px, 4vw, 48px); max-width: 1100px; }
   .tp-box { display: grid; gap: 8px; }
-  .tp-box textarea { width: 100%; min-height: 220px; padding: 16px; border: 0; border-radius: 18px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--paper); font: 500 17px/1.6 var(--body); resize: vertical; }
+  .tp-box textarea { width: 100%; min-height: 220px; padding: 16px; border: 0; border-radius: 10px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--paper); font: 500 17px/1.6 var(--body); resize: vertical; }
   .tp-box textarea:focus-visible { outline: 2px solid var(--zera-hi); outline-offset: 0; }
   .tp-count { min-height: 1.4em; margin-top: 8px; color: var(--dim); font-size: 14px; }
   .tp-controls { display: grid; gap: 14px 22px; margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: center; }
@@ -438,16 +439,16 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
   .tp-check { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--paper); font-size: 15px; font-weight: 600; cursor: pointer; }
   .tp-check input { width: 20px; height: 20px; accent-color: var(--zera-hi); }
   .tp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
-  .tp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--paper); font-weight: 650; font-size: 16px; }
-  .tp-btn.main { background: var(--zera); box-shadow: none; color: #fff; }
-  .tp-err { margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: rgba(255, 80, 80, 0.12); color: #ffb4b4; font-size: 15px; }
+  .tp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--paper); font-weight: 650; font-size: 16px; }
+  .tp-btn.main { background: var(--zera); box-shadow: none; color: var(--on); }
+  .tp-err { margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: rgba(255, 80, 80, 0.12); color: #ffb4b4; font-size: 15px; }
   .tp-private { margin-top: 14px; color: var(--dim); font-size: 13.5px; }
   .tp-dim { color: var(--dim); font-size: 14px; }
   .tp-dim a { color: var(--muted); text-decoration: underline; }
 
   .tp-sec { padding-top: clamp(70px, 9vw, 130px); }
   .tp-h2 { font-size: clamp(44px, 6.4vw, 120px); margin-top: 14px; }
-  .tp-app { display: grid; gap: 24px; padding: clamp(26px, 4vw, 50px); border-radius: 26px; background: #13243b; box-shadow: inset 0 0 0 1px rgba(76, 154, 255, 0.3); }
+  .tp-app { display: grid; gap: 24px; padding: clamp(26px, 4vw, 50px); border-radius: 10px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
   .tp-app .tp-h2 { margin-top: 10px; }
   .tp-app-p { margin-top: 16px; max-width: 60ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 20px); }
   .tp-app-p b { color: var(--paper); }
@@ -466,25 +467,26 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
   .tp-stage.nocam .tp-video { display: none; }
   .tp-read { position: absolute; inset: 0 0 auto; height: 46%; overflow: hidden; background: linear-gradient(#000e 0, #000c 70%, #0000); cursor: pointer; }
   .tp-stage.nocam .tp-read { height: calc(100% - 96px); background: #000; }
-  .tp-line { position: absolute; left: 0; right: 0; top: 30%; height: 0; border-top: 2px solid rgba(76, 154, 255, 0.55); z-index: 1; pointer-events: none; }
+  .tp-line { position: absolute; left: 0; right: 0; top: 30%; height: 0; border-top: 2px solid rgba(255, 181, 71, 0.55); z-index: 1; pointer-events: none; }
   .tp-text { padding: 0 clamp(18px, 5vw, 80px); padding-top: calc(46vh * 0.3 - 0.2em); padding-bottom: 60vh; font-family: var(--body); font-weight: 650; line-height: 1.38; white-space: pre-wrap; will-change: transform; text-shadow: 0 1px 3px #000; }
   .tp-stage.nocam .tp-text { padding-top: 28vh; }
   .tp-count3 { position: absolute; inset: 0; display: grid; place-items: center; font: 800 min(40vw, 260px)/1 var(--display); pointer-events: none; text-shadow: 0 4px 30px #000; }
   .tp-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 14px max(14px, env(safe-area-inset-bottom)); background: linear-gradient(#0000, #000b); }
-  .tp-ctl { min-width: 52px; height: 52px; padding: 0 14px; border-radius: 999px; background: #fff2; color: #fff; font-size: 22px; font-weight: 700; backdrop-filter: blur(8px); }
+  .tp-ctl { min-width: 52px; height: 52px; padding: 0 14px; border-radius: 10px; background: #fff2; color: #fff; font-size: 22px; font-weight: 700; backdrop-filter: blur(8px); }
   .tp-ctl.wide { min-width: 120px; font-size: 16px; }
   .tp-ctl.stop { background: #e5484d; font-size: 16px; }
   .tp-rec { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; font: 600 14px/1 var(--mono); }
   .tp-rec i { width: 10px; height: 10px; border-radius: 50%; background: #e5484d; animation: tp-blink 1s steps(2) infinite; }
   .tp-rec[hidden] { display: none; }
+  @media (max-width: 480px) { .tp-bar { gap: 7px; padding-inline: 10px; } .tp-ctl { min-width: 46px; } .tp-ctl.wide { min-width: 92px; } .tp-ctl:not(.wide):not(.stop) { padding: 0; } }
   @keyframes tp-blink { 50% { opacity: 0; } }
 
   /* The hidden attribute must win over the display values below. */
   .tp-stage[hidden], .tp-done[hidden] { display: none; }
   .tp-done { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 16px; background: #000d; overflow: auto; }
-  .tp-done-in { width: min(560px, 100%); padding: 22px; border-radius: 22px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .tp-done-in { width: min(560px, 100%); padding: 22px; border-radius: 10px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
   .tp-done h2 { font-size: 24px; }
-  .tp-take { width: 100%; max-height: 52vh; margin-top: 14px; border-radius: 14px; background: #000; }
+  .tp-take { width: 100%; max-height: 52vh; margin-top: 14px; border-radius: 10px; background: #000; }
   .tp-done .tp-dim { margin-top: 10px; }
   .tp-done-app { display: grid; gap: 12px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
   .tp-done-app b { color: var(--paper); }

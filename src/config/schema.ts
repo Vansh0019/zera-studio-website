@@ -25,9 +25,14 @@ export const ids = {
 /** What the app does, in plain words, for `featureList` and `llms.txt`. Each line is a fact from `features.ts`. */
 export const featureFacts = [
   "AI B-roll: stock footage from Pexels matched to what you say in a talking video",
-  "AI motion graphics: animated titles, lists, numbers and charts, timed to your words",
+  "AI motion graphics: animated titles, lists, numbers and charts, timed to your words, with full-screen drawn scenes on paid plans",
   "Punch-in zooms on the lines that land",
-  "Word-by-word auto captions in English, Hindi (Devanagari) or Hinglish (Roman letters), with 28 animations",
+  "Word-by-word auto captions in English, Hindi (Devanagari), Hinglish (Roman letters) and other languages in their own script, with more than 40 styles and 28 animations",
+  "A camera with a free teleprompter that follows the words you say and waits when you stop",
+  "Script Ideas: three video ideas a day and full scripts in your own style, learned from your videos",
+  "Relight: add face, window, studio or coloured light to a talking video after recording, free",
+  "Background removal without a green screen, chroma key, your own photo or an AI-made room behind you",
+  "Clear voice: background noise taken out of a video's sound, free, on the phone",
   "A multi-track timeline editor: keyframes, masking, filters, speed from 0.25x to 4x, picture-in-picture, transitions, animated text and music",
   "Free export from 480p to 4K, at 30 or 60 fps, with no watermark",
 ];

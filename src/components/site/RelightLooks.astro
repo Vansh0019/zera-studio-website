@@ -1,0 +1,34 @@
+---
+// One frame under five of the app's Relight looks. Not a mock-up: each picture is the frame run through the same light
+// maths as the phone's shader (the app repo's tools/relight/phonesim.py). Footage: Pexels 37293042, by Ali Jafar.
+const M = "/media/site/relight_";
+const looks: [string, string][] = [["lamp", "Warm lamp"], ["neon", "Neon duo"], ["teal_amber", "Teal + amber"], ["studio", "Studio dark"], ["sunset", "Sunset"]];
+interface Props { /** The hero: the original beside one look. */ hero?: boolean }
+const { hero = false } = Astro.props;
+---
+{hero ? (
+  <div class="duo">
+    <figure><img src={`${M}before.webp`} alt="A man talking to the camera in a dull brown room, before Relight" width="540" height="960" fetchpriority="high" /><figcaption>Original</figcaption></figure>
+    <figure><img src={`${M}neon.webp`} alt="The same frame with Relight's Neon duo look: blue and pink light on the wall and a brighter face" width="540" height="960" /><figcaption>Neon duo</figcaption></figure>
+  </div>
+) : (
+  <section class="wrap looks">
+    <h2 class="d sec-h" data-split>One take, five lights</h2>
+    <p class="sec-p" data-reveal>The same frame each time. Only the light has changed.</p>
+    <div class="grid" data-reveal>
+      {looks.map(([id, name]) => <figure><img src={`${M}${id}.webp`} alt={`The same frame relit with the ${name} look`} width="540" height="960" loading="lazy" decoding="async" /><figcaption>{name}</figcaption></figure>)}
+    </div>
+    <p class="src">Footage: Ali Jafar on Pexels.</p>
+  </section>
+)}
+
+<style>
+  figure { position: relative; min-width: 0; }
+  img { width: 100%; height: auto; aspect-ratio: 9 / 15; object-fit: cover; border-radius: 8px; }
+  figcaption { margin-top: 10px; font-size: 16px; font-weight: 600; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(100%, 560px); }
+  .looks { padding-top: clamp(90px, 11vw, 170px); }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 36px; }
+  .src { margin-top: 18px; color: var(--dim); font-size: 14px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(6, 1fr); row-gap: 22px; } .grid figure { grid-column: span 2; } .grid figure:nth-child(-n + 2) { grid-column: span 3; } }
+</style>
