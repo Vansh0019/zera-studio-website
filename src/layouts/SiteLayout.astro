@@ -48,6 +48,8 @@ const ld = noindex
 // search engines learn they matter); pricing and the FAQ live on the home page.
 const links = [
   ...features.map((f) => ({ label: f.menu, href: `/${f.slug}/` })),
+  { label: "Free teleprompter", href: "/teleprompter/" },
+  { label: "Hindi to Hinglish", href: "/hindi-to-hinglish-converter/" },
   { label: "Pricing", href: isHome ? "#pricing" : "/#pricing" },
   { label: "FAQ", href: isHome ? "#faq" : "/#faq" },
 ];
@@ -156,7 +158,8 @@ const roll = (t: string) => `<span>${t}</span><span aria-hidden="true">${t}</spa
       .menu.open { clip-path: inset(0 0 0 0); }
       .menu-in { min-height: 100%; display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: 30px; padding-top: calc(var(--nav-h) + 24px); padding-bottom: 26px; }
       .menu-nav { display: grid; align-content: center; }
-      .menu-link { display: flex; align-items: baseline; gap: 14px; font-size: clamp(44px, 7vw, 92px); padding: 0.02em 0; color: var(--paper); transform: translateY(70%); opacity: 0; transition: transform 0.9s var(--out), opacity 0.6s, color 0.3s; transition-delay: 0s; }
+      @media (min-width: 700px) { .menu-nav { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+      .menu-link { display: flex; align-items: baseline; gap: 14px; font-size: clamp(30px, 3vw, 40px); padding: 0.17em 0; color: var(--paper); transform: translateY(70%); opacity: 0; transition: transform 0.9s var(--out), opacity 0.6s, color 0.3s; transition-delay: 0s; }
       .menu.open .menu-link { transform: none; opacity: 1; transition-delay: calc(var(--i) * 45ms + 260ms); }
       .menu-nav:hover .menu-link { color: var(--dim); }
       .menu-nav .menu-link:hover { color: var(--paper); }

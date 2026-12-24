@@ -14,14 +14,14 @@ import { features, featureBySlug } from "./features";
 type Clip = { poster: string; src: string; label: string };
 interface Props {
   slug: string;
-  /** The hero's visual: one clip, two clips side by side, or a still. */
-  demo: { kind: "one"; clip: Clip; caption?: string } | { kind: "pair"; a: Clip; b: Clip } | { kind: "still"; src: string; alt: string };
+  /** The hero's visual: one clip, two clips side by side, a still, or the page's own. */
+  demo: { kind: "one"; clip: Clip; caption?: string } | { kind: "pair"; a: Clip; b: Clip } | { kind: "still"; src: string; alt: string } | { /** The page fills `slot="demo"` itself. */ kind: "custom"; preload?: string };
 }
 const { slug, demo } = Astro.props;
 const f = featureBySlug(slug);
 const path = `/${f.slug}/`;
 const others = features.filter((x) => x.slug !== slug);
-const firstPoster = demo.kind === "still" ? demo.src : demo.kind === "one" ? demo.clip.poster : demo.a.poster;
+const firstPoster = demo.kind === "custom" ? demo.preload : demo.kind === "still" ? demo.src : demo.kind === "one" ? demo.clip.poster : demo.a.poster;
 // The shared entities and this page's WebPage node come from SiteLayout (`config/schema.ts`); the page adds its
 // breadcrumb and FAQ. The visible "Updated" date is the same one the structured data and the sitemap carry.
 const crumbs = breadcrumb(path, f.menu);
@@ -34,7 +34,7 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
   description={f.description}
   image={`/og/${f.slug}.png`}
   schema={{ aboutApp: true, breadcrumb: String(crumbs["@id"]), extra: [crumbs, faqPage(path, f.faqs)] }}
-  preload={[firstPoster]}
+  preload={firstPoster ? [firstPoster] : []}
 >
   <main>
     <section class="fp-hero">
@@ -51,6 +51,7 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
         </div>
 
         <div class={`fp-media ${demo.kind}`}>
+          <slot name="demo" />
           {demo.kind === "still" && (
             <div class="phone"><div class="scr fp-app"><span class="fp-sb" aria-hidden="true"><b>9:41</b><i></i></span><img src={demo.src} alt={demo.alt} width="720" height="1560" fetchpriority="high" /></div></div>
           )}
@@ -178,16 +179,17 @@ const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
   .fp-who p { color: var(--muted); }
 
   .fp-links { list-style: none; margin-top: 26px; border-top: 1px solid var(--line); }
-  .fp-links a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name arrow" "sub arrow"; gap: 6px 20px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .fp-links .d { grid-area: name; font-size: clamp(40px, 5.4vw, 96px); transition: color 0.3s; }
+  .fp-links a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name arrow" "sub arrow"; gap: 6px 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .fp-links .d { grid-area: name; font-size: clamp(32px, 3.4vw, 52px); transition: color 0.3s; }
   .fp-links small { grid-area: sub; color: var(--muted); font-size: 15px; }
-  .fp-links i { grid-area: arrow; font-style: normal; font-size: clamp(28px, 3vw, 48px); transition: transform 0.5s var(--out); }
+  .fp-links i { grid-area: arrow; font-style: normal; font-size: 26px; transition: transform 0.5s var(--out); }
   @media (hover: hover) { .fp-links a:hover .d { color: var(--zera-hi); } .fp-links a:hover i { transform: translateX(10px); } }
 
   @media (min-width: 1000px) {
     .fp-grid { grid-template-columns: 1.15fr 1fr; }
     .fp-steps { grid-template-columns: repeat(3, 1fr); }
     .fp-two { grid-template-columns: 1fr 1fr; }
+    .fp-links { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 5vw, 80px); }
     .fp-who { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   }
 </style>

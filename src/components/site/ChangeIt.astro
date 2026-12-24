@@ -1,5 +1,11 @@
 ---
-const tools = ["Trim, split and speed curves", "Text, music and voice clean-up", "Background removal and green screen", "Relight your face after recording", "4K export, no watermark"];
+const tools: [string, string][] = [
+  ["Trim, split and speed curves", "/video-editor/"],
+  ["Take the noise out of your voice", "/remove-background-noise/"],
+  ["Change the background, with or without a green screen", "/change-video-background/"],
+  ["Relight your face after recording", "/relight-video/"],
+  ["4K export, no watermark", "/free-video-editor-no-watermark/"],
+];
 ---
 <section class="ch" id="editor">
   <div class="wrap sec-in ch-in">
@@ -7,7 +13,7 @@ const tools = ["Trim, split and speed curves", "Text, music and voice clean-up",
       <h2 class="d sec-h" data-split>Change any of it</h2>
       <p class="sec-p" data-reveal>An AI Edit is not a finished file. It opens in a full editor, on layers you can move, trim or delete.</p>
     </div>
-    <ul data-reveal>{tools.map((t) => <li>{t}</li>)}</ul>
+    <ul data-reveal>{tools.map(([t, href]) => <li><a href={href}>{t}</a></li>)}</ul>
   </div>
 </section>
 

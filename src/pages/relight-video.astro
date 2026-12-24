@@ -1,0 +1,8 @@
+---
+import FeaturePage from "@/components/site/FeaturePage.astro";
+import RelightLooks from "@/components/site/RelightLooks.astro";
+---
+<FeaturePage slug="relight-video" demo={{ kind: "custom", preload: "/media/site/relight_before.webp" }}>
+  <RelightLooks slot="demo" hero />
+  <RelightLooks slot="showcase" />
+</FeaturePage>

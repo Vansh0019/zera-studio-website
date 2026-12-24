@@ -1,0 +1,9 @@
+---
+import FeaturePage from "@/components/site/FeaturePage.astro";
+import Prompter from "@/components/site/Prompter.astro";
+import ScriptIdeas from "@/components/site/ScriptIdeas.astro";
+---
+<FeaturePage slug="ai-script-ideas" demo={{ kind: "custom" }}>
+  <ScriptIdeas slot="demo" bare />
+  <Prompter slot="showcase" />
+</FeaturePage>

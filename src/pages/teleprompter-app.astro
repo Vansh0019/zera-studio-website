@@ -1,0 +1,9 @@
+---
+import FeaturePage from "@/components/site/FeaturePage.astro";
+import Prompter from "@/components/site/Prompter.astro";
+import ScriptIdeas from "@/components/site/ScriptIdeas.astro";
+---
+<FeaturePage slug="teleprompter-app" demo={{ kind: "custom", preload: "/media/site/cap_2.webp" }}>
+  <Prompter slot="demo" bare />
+  <ScriptIdeas slot="showcase" />
+</FeaturePage>
