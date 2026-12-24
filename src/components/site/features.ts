@@ -366,7 +366,7 @@ export const features: Feature[] = [
     kicker: "Teleprompter camera",
     h1: "Teleprompter app that follows your voice",
     lead:
-      "Most teleprompters scroll at one speed and leave you chasing the text. Zera's camera listens as you read: the next word is lit, the words you have said go dim, and the script stops when you stop. It sits near the lens, so your eyes stay close to the camera, and it never appears in the video.",
+      "A script that scrolls at a fixed speed leaves you chasing the text. Zera's camera listens as you read instead: the next word is lit, the words you have said go dim, and the script stops when you stop. It sits near the lens, so your eyes stay close to the camera, and it never appears in the video.",
     facts: [["Free", "no credits"], ["Follows", "your words"], ["1080p", "front or back camera"], ["No watermark", "on your video"]],
     steps: [
       { t: "Add your script", d: "Write it, paste it, or tap Record on a script from Script Ideas and the words are already there." },
@@ -375,7 +375,7 @@ export const features: Feature[] = [
     ],
     does: [
       "Follows Hindi, Hinglish and English scripts word by word, on the phone itself",
-      "Shows how much of the script is left while you talk",
+      "Shows how much time is left while you talk",
       "Starts after a 3, 5 or 10 second timer, or from a volume key or Bluetooth remote",
       "Saves every take you keep to your gallery",
     ],
@@ -419,7 +419,7 @@ export const features: Feature[] = [
     kicker: "Script Ideas",
     h1: "Reel scripts that sound like you",
     lead:
-      "Ask a chatbot for a reel script and you get everyone else's reel. Zera starts from your own videos: it learns what you talk about and how you say it, then gives you three ideas a day and writes the full script when you pick one. Read it, change it, and record it with the teleprompter.",
+      "A script only works if it sounds like something you would say. Zera starts from your own videos: it learns what you talk about and how you say it, then gives you three ideas a day and writes the full script when you pick one. Read it, change it, and record it with the teleprompter.",
     facts: [["3 ideas", "every day"], ["Your style", "from your own videos"], ["English", "or Hinglish"], ["No credits", "for scripts"]],
     steps: [
       { t: "Make one AI Edit", d: "Zera learns from what you say in it. Ideas start after your first video and get sharper after three." },
@@ -452,7 +452,7 @@ export const features: Feature[] = [
       { t: "Shop and business owners", d: "Something to say this week that is about your work." },
     ],
     faqs: [
-      { q: "How is this different from asking ChatGPT for a script?", a: "A general assistant knows only what you type into it. Zera learns from the videos you edit, so it already knows your topics, your phrases and the language you speak, and the script opens straight in a teleprompter." },
+      { q: "How does it know my style?", a: "Zera learns from the videos you edit, so it already knows your topics, your phrases and the language you speak, and the script opens straight in a teleprompter." },
       { q: "How many scripts can I write for free?", a: "One a day for three days, counted from your first script. Paid plans get three a day. The daily ideas stay free, and scripts never use credits." },
       { q: "Does it write in Hinglish?", a: "Yes. Scripts follow the language of your latest video, so if you speak Hinglish the script is in Hinglish, in Roman letters." },
       { q: "Are the facts in a script correct?", a: "When you type your own topic, Zera looks it up with Google Search and shows the sources it found. AI can still get things wrong, so check any fact that matters before you record." },
@@ -538,7 +538,6 @@ export const features: Feature[] = [
     yours: [
       "Use your own photo as the background",
       "Every room you make is saved on your phone, ready for the next video",
-      "Put titles or clips behind you by layering a cut-out over them",
       "Relight yourself to fit the new room",
     ],
     limits: [
@@ -570,7 +569,7 @@ export const features: Feature[] = [
     menu: "Clear voice",
     title: "Remove Background Noise From Video on Android | Zera",
     description:
-      "Take fan, traffic and room noise out of a talking video and keep your voice. One tap in the editor, free, done on your phone, and included in every AI Edit.",
+      "Take fan, traffic and room noise out of a talking video and keep your voice. One tap in the editor, free, done on your phone. AI Edit cleans the voice too.",
     kicker: "Clear voice",
     h1: "Remove background noise from your video",
     lead:

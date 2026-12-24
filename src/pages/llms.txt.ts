@@ -28,7 +28,7 @@ export const GET: APIRoute = () => {
     "- Export: 480p, 720p, 1080p, 2K or 4K, at 30 or 60 fps. No watermark, on the free plan too.",
     "- Languages: made for English, Hindi and Hinglish speech; captions in other languages, such as Tamil, come in their own script.",
     `- Users: ${audience.signups} people have signed up (${audience.asOf}); most who answered the in-app survey are content creators posting on Instagram and YouTube.`,
-    "- Not a template app: graphics and B-roll are made for the words in each video. Not a video generator: it edits your own footage and does not generate people.",
+    "- Not a template app: graphics are made for the words in each video, and B-roll is stock footage from Pexels picked for them. Not a video generator: it edits your own footage and does not generate people.",
     "- Audience: adults aged 18 and over.",
     "",
     "## What it does",

@@ -23,7 +23,7 @@ export const faqs = [
   {
     question: "How is Zera different from template apps?",
     answer:
-      "Template apps give you a ready-made look to fill in. Zera starts from your own talking video: it listens to what you say and makes the B-roll, motion graphics, zooms and captions for those words, then opens all of it on a timeline you can change.",
+      "Template apps give you a ready-made look to fill in. Zera starts from your own talking video: it listens to what you say and adds B-roll, motion graphics, zooms and captions for those words, then opens all of it on a timeline you can change.",
   },
   {
     question: "How many credits does each AI feature use?",
