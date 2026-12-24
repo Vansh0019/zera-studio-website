@@ -21,6 +21,8 @@ export const pageDates = {
   "/free-video-editor-no-watermark/": "2026-12-13",
   "/capcut-alternative-india/": "2026-12-13",
   "/about/": "2026-12-13",
+  "/hindi-to-hinglish-converter/": "2026-12-15",
+  "/teleprompter/": "2026-12-15",
   "/ai-use/": "2026-11-21",
   "/privacy-policy/": "2026-11-21",
   "/terms/": "2026-11-20",
