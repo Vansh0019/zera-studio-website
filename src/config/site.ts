@@ -100,12 +100,14 @@ export const pricing = {
     { feature: "AI image or AI background", amount: String(picture.credits), unit: "credits each" },
     { feature: "Manual editor, effects, export", amount: "0", unit: "free, forever" }
   ],
-  // The plans of 2026-12-22 (Starter, Pro, Studio; `.ai/PRICING.md` §0c). NOT on sale before the new app is out and they
-  // are opened in Play, so this page goes live only after that.
+  // The plans on sale in Google Play since 2026-12-31 (`.ai/PRICING.md` §0d in the app's repository): the ₹2,499 plan became
+  // Pro+, and Power and Studio are new.
   basic: { name: "Starter", price: "₹499", credits: 200 },
   pro: [
     { name: "Pro", price: "₹1,249", credits: 750 },
-    { name: "Studio", price: "₹2,499", credits: 2000 }
+    { name: "Pro+", price: "₹2,499", credits: 2000 },
+    { name: "Power", price: "₹5,999", credits: 4500 },
+    { name: "Studio", price: "₹9,999", credits: 8000 }
   ]
 } as const;
 
