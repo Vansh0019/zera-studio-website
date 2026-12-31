@@ -41,7 +41,7 @@ export const faqs = [
   },
   {
     question: "How long can my video be?",
-    answer: "AI Edit works on talking videos from 4 seconds up to 3 minutes. For a longer recording, cut the part you want in the editor first, then run AI Edit on it.",
+    answer: "AI Edit works on talking videos from 4 seconds up to 3 minutes, and up to 6 minutes on a paid plan. For a longer recording, cut the part you want in the editor first, then run AI Edit on it.",
   },
   {
     question: "Can Zera write my script and help me record it?",
